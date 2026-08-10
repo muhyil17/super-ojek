@@ -9,9 +9,9 @@ function openModal(type) {
     text.innerHTML = `
       <p>Layanan ini khusus untuk member SuperOjek.</p>
       <ul style="padding-left: 1.2rem;">
-        <li>Ongkir lebih hemat karena digabung</li>
-        <li>Min. order 2 titik</li>
-        <li>Jam: 10.00 - 16.00 WIB</li>
+        <li>✅ Ongkir lebih hemat karena digabung</li>
+        <li>✅ Min. order 2 titik</li>
+        <li>✅ Jam: 10.00 - 16.00 WIB</li>
       </ul>
       <p>Daftar member via Chat Admin ya!</p>
     `;
@@ -23,9 +23,9 @@ function openModal(type) {
     text.innerHTML = `
       <p>Layanan antar jemput khusus member SuperOjek.</p>
       <ul style="padding-left: 1.2rem;">
-        <li>Ongkir lebih hemat</li>
-        <li>Prioritas driver</li>
-        <li>Area: Blitar Kota & Selorejo</li>
+        <li>✅ Ongkir lebih hemat</li>
+        <li>✅ Prioritas driver</li>
+        <li>✅ Area: Blitar Kota & Selorejo</li>
       </ul>
       <p>Untuk daftar member dan syaratnya silakan chat admin.</p>
     `;
