@@ -10,7 +10,7 @@ function openModal(type) {
       <p>Layanan ini khusus untuk member SuperOjek.</p>
       <ul style="padding-left: 1.2rem;">
         <li>Ongkir lebih hemat karena digabung</li>
-        <li>Min. order 2 orang</li>
+        <li>Min. order 2 titik</li>
         <li>Jam: 10.00 - 16.00 WIB</li>
       </ul>
       <p>Daftar member via Chat Admin ya!</p>
