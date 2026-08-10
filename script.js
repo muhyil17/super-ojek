@@ -15,7 +15,7 @@ function openModal(type) {
       </ul>
       <p>Daftar member via Chat Admin ya!</p>
     `;
-    wa.href = 'https://wa.me/628xxxxx?text=Halo%20SuperOjek%2C%20saya%20ingin%20daftar%20MEMBER%20Pesanan%20Gabungan';
+    wa.href = 'https://wa.me/6285136734468?text=Halo%20SuperOjek%2C%20saya%20ingin%20daftar%20MEMBER%20Pesanan%20Gabungan';
   }
 
   if(type === 'antarjemput') {
@@ -29,7 +29,7 @@ function openModal(type) {
       </ul>
       <p>Untuk daftar member dan syaratnya silakan chat admin.</p>
     `;
-    wa.href = 'https://wa.me/628xxxxx?text=Halo%20SuperOjek%2C%20saya%20ingin%20daftar%20MEMBER%20Antar%20Jemput';
+    wa.href = 'https://wa.me/6285136734468?text=Halo%20SuperOjek%2C%20saya%20ingin%20daftar%20MEMBER%20Antar%20Jemput';
   }
 
   if(type === 'tarif') {
@@ -41,7 +41,7 @@ function openModal(type) {
       <p><b>4. Antar Jemput</b><br>Ongkir mulai 15rb. Khusus member</p>
       <p style="font-size: 0.75rem; color: #6b7280;">*Tarif bisa berubah tergantung jarak & waktu</p>
     `;
-    wa.href = 'https://wa.me/628xxxxx?text=Halo%20SuperOjek%2C%20saya%20mau%20tanya%20detail%20TARIF%20%26%20LAYAN';
+    wa.href = 'https://wa.me/6285136734468?text=Halo%20SuperOjek%2C%20saya%20mau%20tanya%20detail%20TARIF%20%26%20LAYAN';
   }
 
   modal.classList.remove('hidden');
