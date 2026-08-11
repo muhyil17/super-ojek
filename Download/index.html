@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Download SuperOjek</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap');
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body { 
+      font-family: 'Poppins', sans-serif;
+      background: linear-gradient(to bottom, #2563eb, #1e3a8a);
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 1.5rem;
+      color: white;
+    }
+
+    .container { width: 100%; max-width: 28rem; text-align: center; }
+
+    .logo { 
+      width: 6rem; height: 6rem; background: white; border-radius: 9999px; 
+      margin: 0 auto 1rem; display: flex; align-items: center; justify-content: center; 
+      box-shadow: 0 10px 15px -3px rgba(0,0,0,0.1); font-size: 3rem;
+    }
+    h1 { font-size: 1.875rem; font-weight: 700; margin-bottom: 0.5rem; }
+    .subtitle { color: #bfdbfe; margin-bottom: 2rem; }
+
+    .download-card {
+      background: white; color: #1f2937; padding: 1.5rem;
+      border-radius: 1rem; box-shadow: 0 10px 15px -3px rgba(0,0,0,0.1);
+      margin-bottom: 1.5rem;
+    }
+    .download-card h2 { font-size: 1.25rem; font-weight: 700; margin-bottom: 0.5rem; }
+    .download-card p { font-size: 0.875rem; color: #6b7280; margin-bottom: 1rem; }
+
+    .btn-download {
+      width: 100%; display: flex; align-items: center; justify-content: center; gap: 0.5rem;
+      background: #2563eb; padding: 1rem 1.5rem; border-radius: 1rem;
+      font-weight: 700; font-size: 1.125rem; color: white; text-decoration: none;
+      transition: transform 0.2s;
+    }
+    .btn-download:hover { transform: scale(1.03); background: #1d4ed8; }
+
+    .btn-wa {
+      display: inline-flex; align-items: center; gap: 0.5rem;
+      background: #22c55e; padding: 0.75rem 1.5rem; border-radius: 9999px;
+      font-weight: 600; color: white; text-decoration: none; margin-top: 1rem;
+    }
+    .btn-wa:hover { background: #16a34a; }
+
+    .fitur-list { text-align: left; margin-top: 1rem; }
+    .fitur-list li { list-style: none; margin-bottom: 0.5rem; font-size: 0.875rem; }
+    .fitur-list li::before { content: "✅ "; }
+
+    .footer { margin-top: 2rem; font-size: 0.75rem; color: #bfdbfe; }
+
+    .note {
+      font-size: 0.75rem; color: #6b7280; margin-top: 1rem; background: #eff6ff; 
+      padding: 0.75rem; border-radius: 0.5rem; text-align: left;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="container">
+    
+    <div class="logo"><img src="./cropped_circle_image.png" alt="SuperOjek" class="w-full h-full object-cover rounded-full"></div>
+    <h1>SuperOjek</h1>
+    <p class="subtitle">Aplikasi Resmi SuperOjek</p>
+
+    <div class="download-card">
+      <h2>Download Aplikasi v1.0</h2>
+      <p>Order makanan, belanja, dan antar jemput lebih cepat langsung dari HP</p>
+      
+      <!-- LANGSUNG LINK KE APK -->
+      <a href="https://www.mediafire.com/file/rwz3sd80nnbjfh1/Super-Ojek.apk/file" target="_blank" class="btn-download">
+        📲 Download APK
+      </a>
+
+      <div class="note">
+        <b>Catatan:</b> Jika muncul "File berbahaya", pilih "Tetap download". 
+        Lalu aktifkan "Instal dari sumber tidak dikenal" di Pengaturan HP.
+      </div>
+
+      <ul class="fitur-list">
+        <li>Pesan Makanan & Minuman</li>
+        <li>Belanja Barang </li>
+        <li>Pesanan Gabungan </li>
+        <li>Antar Jemput </li>
+      </ul>
+    </div>
+
+    <a href="https://wa.me/628133324466?text=Halo%20SuperOjek%2C%20saya%20butuh%20bantuan%20Aplikasi" target="_blank" class="btn-wa">
+      💬 Butuh Bantuan? Chat Admin
+    </a>
+
+    <p class="footer">SuperOjek © 2026</p>
+
+  </div>
+
+</body>
+</html>
