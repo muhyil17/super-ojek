@@ -36,7 +36,7 @@ function openModal(type) {
     title.innerText = 'Tarif & Layanan SuperOjek';
     text.innerHTML = `
       <p><b>1. Makanan & Minuman</b><br>Ongkir mulai 8rb. Estimasi 15-30 menit</p>
-      <p><b>2. Belanja Barang</b><br>Ongkir mulai 10rb + jasa titip 5rb</p>
+      <p><b>2. Belanja Barang</b><br>Ongkir mulai 7rb + jasa titip 3rb</p>
       <p><b>3. Pesanan Gabungan</b><br>Ongkir mulai 5rb. Khusus member</p>
       <p><b>4. Antar Jemput</b><br>Ongkir mulai 15rb. Khusus member</p>
       <p style="font-size: 0.75rem; color: #6b7280;">*Tarif bisa berubah tergantung jarak & waktu</p>
