@@ -13,7 +13,7 @@ function openModal(type) {
         <li>✅ Min. order 2 titik</li>
         <li>✅ Jam: 10.00 - 16.00 WIB</li>
       </ul>
-      <p>Daftar member via Chat Admin ya!</p>
+      <p>Daftar member via Chat Admin ya!☺️🙏🏻</p>
     `;
     wa.href = 'https://wa.me/6285136734468?text=Halo%20SuperOjek%2C%20saya%20ingin%20daftar%20MEMBER%20Pesanan%20Gabungan';
   }
@@ -27,7 +27,7 @@ function openModal(type) {
         <li>✅ Prioritas driver</li>
         <li>✅ Area: Blitar Kota & Selorejo</li>
       </ul>
-      <p>Untuk daftar member dan syaratnya silakan chat admin.</p>
+      <p>Untuk daftar member dan syaratnya silakan chat admin.☺️🙏🏻</p>
     `;
     wa.href = 'https://wa.me/6285136734468?text=Halo%20SuperOjek%2C%20saya%20ingin%20daftar%20MEMBER%20Antar%20Jemput';
   }
@@ -37,8 +37,8 @@ function openModal(type) {
     text.innerHTML = `
       <p><b>1. Makanan & Minuman</b><br>Ongkir mulai 8rb. Estimasi 15-30 menit</p>
       <p><b>2. Belanja Barang</b><br>Ongkir mulai 7rb + jasa titip 3rb</p>
-      <p><b>3. Pesanan Gabungan</b><br>Ongkir mulai 5rb. Khusus member</p>
-      <p><b>4. Antar Jemput</b><br>Ongkir mulai 15rb. Khusus member</p>
+      <p><b>3. Pesanan Gabungan</b><br>Ongkir mulai 6rb. Khusus member</p>
+      <p><b>4. Antar Jemput</b><br>Ongkir mulai 10rb. Khusus member</p>
       <p style="font-size: 0.75rem; color: #6b7280;">*Tarif bisa berubah tergantung jarak & waktu</p>
     `;
     wa.href = 'https://wa.me/6285136734468?text=Halo%20SuperOjek%2C%20saya%20mau%20tanya%20detail%20TARIF%20%26%20LAYAN';
