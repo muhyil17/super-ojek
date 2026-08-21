@@ -5,43 +5,44 @@ function openModal(type) {
   const wa = document.getElementById('modalWa');
 
   if(type === 'gabungan') {
-    title.innerText = 'Pesanan Gabungan - Khusus Member';
+    title.innerText = 'Pesanan Gabungan';
     text.innerHTML = `
-      <p>Layanan ini khusus untuk member SuperOjek.</p>
+      <p>Silahkan Tentukan Lokasi Via Whatsapp Admin.</p>
       <ul style="padding-left: 1.2rem;">
-        <li>✅ Ongkir lebih hemat karena digabung</li>
-        <li>✅ Min. order 2 titik</li>
-        <li>✅ Jam: 10.00 - 16.00 WIB</li>
+        <li>✅ Titik Lokasi Toko/Resto</li>
+        <li>✅ Titik Lokasi Toko/Resto</li>
+        <li>✅ Titik Pengantaran Pesanan</li>
       </ul>
-      <p>Daftar member via Chat Admin ya!☺️🙏🏻</p>
+      <p>Chat Admin ya!☺️🙏🏻</p>
     `;
-    wa.href = 'https://wa.me/6285136734468?text=Halo%20SuperOjek%2C%20saya%20ingin%20daftar%20MEMBER%20Pesanan%20Gabungan';
+    wa.href = 'https://wa.me/6285136734468?text="Halo%20admin%20Superojek, Saya%20Mau%20Order%20Gabung%20nih....';
   }
 
-  if(type === 'antarjemput') {
-    title.innerText = 'Antar Jemput - Khusus Member';
+  if(type === 'daftarmember') {
+    title.innerText = 'Daftar Member';
     text.innerHTML = `
-      <p>Layanan antar jemput khusus member SuperOjek.</p>
+      <p>Member SuperClub.</p>
       <ul style="padding-left: 1.2rem;">
-        <li>✅ Ongkir lebih hemat</li>
-        <li>✅ Prioritas driver</li>
-        <li>✅ Area: Blitar Kota & Selorejo</li>
+        <li>✅ Prioritas alokasi driver saat jam sibuk</li>
+        <li>✅ Akses semua layanan (Food, Belanja, Ride).</li>
+        <li>✅ Diskon Ongkir minimal Order 4 Pesanan sekaligus.</li>
+        <li>✅ Daftar Member Antar Jemput periode tertentu untuk mendapatkan Ongkir yang lebih murah.</li>
       </ul>
       <p>Untuk daftar member dan syaratnya silakan chat admin.☺️🙏🏻</p>
     `;
-    wa.href = 'https://wa.me/6285136734468?text=Halo%20SuperOjek%2C%20saya%20ingin%20daftar%20MEMBER%20Antar%20Jemput';
+    wa.href = 'https://wa.me/6285136734468?text=Halo%20SuperOjek%2C%20saya%20ingin%20daftar%20Member%20SuperClub%20nih...';
   }
 
   if(type === 'tarif') {
     title.innerText = 'Tarif & Layanan SuperOjek';
     text.innerHTML = `
-      <p><b>1. Makanan & Minuman</b><br>Ongkir mulai 8rb. Estimasi 15-30 menit</p>
-      <p><b>2. Belanja Barang</b><br>Ongkir mulai 7rb + jasa titip 3rb</p>
-      <p><b>3. Pesanan Gabungan</b><br>Ongkir mulai 6rb. Khusus member</p>
-      <p><b>4. Antar Jemput</b><br>Ongkir mulai 10rb. Khusus member</p>
-      <p style="font-size: 0.75rem; color: #6b7280;">*Tarif bisa berubah tergantung jarak & waktu</p>
+      <p><b>1.OjekRide</p>
+      <p><b>2.Ojek Food</p>
+      <p><b>3.Pesanan gabungan</p>
+      <p><b>4.Member SuperClub</p>
+      <p style="font-size: 0.75rem; color: #6b7280;">*Cek tarif bisa chat admin, tarif dapat berubah sesuai jarak & waktu pengantaran</p>
     `;
-    wa.href = 'https://wa.me/6285136734468?text=Halo%20SuperOjek%2C%20saya%20mau%20tanya%20detail%20TARIF%20%26%20LAYAN';
+    wa.href = 'https://wa.me/6285136734468?text=Halo%20SuperOjek%2C%20saya%20mau%20tanya%20detail%20TARIF%20%26%20LAYANAN';
   }
 
   modal.classList.remove('hidden');
