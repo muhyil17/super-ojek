@@ -29,6 +29,7 @@ function openModal(type) {
         <li>✅ Diskon Ongkir minimal Order 4 Pesanan sekaligus.</li>
         <li>✅ Daftar Member Antar Jemput periode tertentu untuk mendapatkan Ongkir yang lebih murah.</li>
       </ul>
+      <b>
       <p>Untuk daftar member dan syaratnya silakan chat admin.☺️🙏🏻</p>
     `;
     wa.href = 'https://wa.me/6285136734468?text=Halo%20SuperOjek%2C%20saya%20ingin%20daftar%20Member%20SuperClub%20nih...';
@@ -41,7 +42,6 @@ function openModal(type) {
       <p><b>2.Ojek Food</p>
       <p><b>3.Pesanan Gabungan</p>
       <p><b>4.Member SuperClub</p>
-      <b>
       <p style="font-size: 0.75rem; color: #6b7280;">*Cek tarif bisa chat admin, tarif dapat berubah sesuai jarak & waktu pengantaran</p>
     `;
     wa.href = 'https://wa.me/6285136734468?text=Halo%20SuperOjek%2C%20saya%20mau%20tanya%20detail%20TARIF%20%26%20LAYANAN';
