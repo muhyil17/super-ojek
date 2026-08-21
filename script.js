@@ -7,6 +7,7 @@ function openModal(type) {
   if(type === 'gabungan') {
     title.innerText = 'Pesanan Gabungan';
     text.innerHTML = `
+      <b>
       <p>Silahkan Tentukan Lokasi Via Whatsapp Admin.</p>
       <ul style="padding-left: 1.2rem;">
         <li>✅ Titik Lokasi Ke 1 , Toko/Resto</li>
