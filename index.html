@@ -31,8 +31,8 @@
       .catch(err => console.log('Gagal cek update'));
   }
 
-  // Cek setiap 10 detik
-  setInterval(cekUpdate, 10000); 
+  // Cek setiap 5 detik
+  setInterval(cekUpdate, 5000); 
 
   // Cek pertama kali pas buka
   cekUpdate();
@@ -74,7 +74,7 @@
       
       <button onclick="openModal('daftarmember')" class="menu-card">
         <div class="menu-icon">🪪</div>
-        <div><h3>Daftar Member </h3><p>Member SuperClub</p></div>
+        <div><h3>Member SuperClub</h3><p>Layanan Member Eksklusif </p></div>
       </button>
 
       <button onclick="openModal('layanan')" class="menu-card">
