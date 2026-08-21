@@ -9,8 +9,8 @@ function openModal(type) {
     text.innerHTML = `
       <p>Silahkan Tentukan Lokasi Via Whatsapp Admin.</p>
       <ul style="padding-left: 1.2rem;">
-        <li>✅ Titik Lokasi Toko/Resto</li>
-        <li>✅ Titik Lokasi Toko/Resto</li>
+        <li>✅ Titik Lokasi Ke 1, Toko/Resto</li>
+        <li>✅ Titik Lokasi Ke 2, Toko/Resto</li>
         <li>✅ Titik Pengantaran Pesanan</li>
       </ul>
       <p>Chat Admin ya!☺️🙏🏻</p>
