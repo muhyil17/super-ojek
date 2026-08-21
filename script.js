@@ -17,7 +17,7 @@ function openModal(type) {
       <b>
       <p>Chat Admin ya!☺️🙏🏻</p>
     `;
-    wa.href = 'https://wa.me/6285136734468?text="Halo%20admin%20Superojek, Saya%20Mau%20Order%20Gabung%20nih....';
+    wa.href = 'https://wa.me/6285136734468?text="Halo%20admin%20Superojek, Saya%20Mau%20Order%20Gabungan%20nih....';
   }
 
   if(type === 'daftarmember') {
