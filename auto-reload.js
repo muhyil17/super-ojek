@@ -1,21 +1,20 @@
-// auto-reload.js - Cek update otomatis dari version.txt
+// auto-reload.js - Cek update otomatis senyap
 (function() {
   let lastVersion = localStorage.getItem('webVersion'); 
 
   async function cekUpdate() {
     try {
       const res = await fetch('/version.txt?t=' + Date.now(), {cache: "no-store"});
-      if (!res.ok) return; // kalau 404 diem aja biar gak error terus
+      if (!res.ok) return; 
       const versionBaru = (await res.text()).trim();
       
-      console.log('Versi sekarang:', versionBaru, '| Versi di HP:', lastVersion);
+      console.log('Cek versi:', versionBaru, '| Di HP:', lastVersion);
 
-      // Kalau udah ada versi sebelumnya DAN beda = reload
+      // Kalau ada update langsung reload senyap
       if (lastVersion && lastVersion !== versionBaru) {
-        console.log('Ada update baru. Reload...');
-        alert('Ada update baru! Halaman akan di-refresh');
+        console.log('Update ditemukan. Reload senyap...');
         localStorage.setItem('webVersion', versionBaru); // update dulu biar gak reload terus
-        location.reload();
+        location.reload(); // reload langsung
         return;
       }
       
@@ -30,5 +29,5 @@
 
   // Cek setiap 10 detik
   setInterval(cekUpdate, 10000); 
-  cekUpdate(); // cek pertama kali pas load
+  cekUpdate();
 })();
