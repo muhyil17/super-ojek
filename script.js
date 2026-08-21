@@ -33,8 +33,8 @@ function openModal(type) {
     wa.href = 'https://wa.me/6285136734468?text=Halo%20SuperOjek%2C%20saya%20ingin%20daftar%20Member%20SuperClub%20nih...';
   }
 
-  if(type === 'tarif') {
-    title.innerText = 'Tarif & Layanan SuperOjek';
+  if(type === 'layanan') {
+    title.innerText = 'Layanan SuperOjek';
     text.innerHTML = `
       <p><b>1.OjekRide</p>
       <p><b>2.Ojek Food</p>
