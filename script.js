@@ -22,7 +22,8 @@ function openModal(type) {
   if(type === 'daftarmember') {
     title.innerText = 'Daftar Member';
     text.innerHTML = `
-      <p>Member SuperClub.<b></p>
+      <b>
+      <p>Member SuperClub.</p>
       <ul style="padding-left: 1.2rem;">
         <li>✅ Prioritas alokasi driver saat jam sibuk</li>
         <li>✅ Akses semua layanan (Food, Belanja, Ride).</li>
