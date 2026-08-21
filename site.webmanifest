@@ -1,6 +1,8 @@
 {
   "name": "Super-Ojek",
-  "short_name": "Super-Ojek",
+  "short_name": "SUPERoJEK",
+  "start_url": "/?source=pwa", 
+  "version": "1.1",
   "icons": [
     {
       "src": "/web-app-manifest-192x192.png",
