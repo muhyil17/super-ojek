@@ -13,6 +13,7 @@ function openModal(type) {
         <li>✅ Titik Lokasi Ke 2 , Toko/Resto</li>
         <li>✅ Titik Pengantaran Pesanan</li>
       </ul>
+      <b>
       <p>Chat Admin ya!☺️🙏🏻</p>
     `;
     wa.href = 'https://wa.me/6285136734468?text="Halo%20admin%20Superojek, Saya%20Mau%20Order%20Gabung%20nih....';
