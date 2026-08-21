@@ -11,37 +11,7 @@
   <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
   <link rel="manifest" href="/site.webmanifest" />
   <script src="https://cdn.tailwindcss.com"></script>
-  <script>
-  let lastVersion = localStorage.getItem('webVersion'); 
-
-  async function cekUpdate() {
-    try {
-      const res = await fetch('/version.txt?t=' + Date.now(), {cache: "no-store"});
-      const versionBaru = (await res.text()).trim();
-      
-      console.log('Versi sekarang:', versionBaru, '| Versi di HP:', lastVersion);
-
-      // Kalau udah ada versi sebelumnya DAN beda = reload
-      if (lastVersion && lastVersion !== versionBaru) {
-        console.log('Ada update baru. Reload...');
-        // Tampilkan notif 2 detik biar user tau
-        alert('Ada update baru! Halaman akan di-refresh');
-        location.reload(); // hapus "true"
-      }
-      
-      // Simpan versi baru
-      localStorage.setItem('webVersion', versionBaru); 
-      lastVersion = versionBaru; // update variabel juga
-
-    } catch(err) {
-      console.log('Gagal cek update:', err);
-    }
-  }
-
-  // Cek setiap 5 detik
-  setInterval(cekUpdate, 5000); 
-  cekUpdate(); // cek pertama kali
-</script>
+  <script src="auto-reload.js" defer></script>
 </head>
 <body>
 
