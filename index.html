@@ -11,6 +11,32 @@
   <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
   <link rel="manifest" href="/site.webmanifest" />
   <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+  let lastVersion = localStorage.getItem('webVersion'); // simpan versi terakhir
+
+  function cekUpdate() {
+    fetch('/version.txt?t=' + new Date().getTime()) // ?t= biar gak ke cache
+      .then(res => res.text())
+      .then(versionBaru => {
+        versionBaru = versionBaru.trim();
+        
+        if (lastVersion && lastVersion !== versionBaru) {
+          // Kalau versi beda = ada update. Reload 1x
+          console.log('Ada update baru. Reload...');
+          location.reload(true); // true = paksa ambil dari server
+        }
+        
+        localStorage.setItem('webVersion', versionBaru); // simpan versi baru
+      })
+      .catch(err => console.log('Gagal cek update'));
+  }
+
+  // Cek setiap 10 detik
+  setInterval(cekUpdate, 10000); 
+
+  // Cek pertama kali pas buka
+  cekUpdate();
+</script>
 </head>
 <body>
 
