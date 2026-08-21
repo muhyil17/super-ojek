@@ -12,7 +12,7 @@
 
       // Kalau ada update langsung reload senyap
       if (lastVersion && lastVersion !== versionBaru) {
-        console.log('Update ditemukan. Reload senyap...');
+        console.log('Update ditemukan. Reload...');
         localStorage.setItem('webVersion', versionBaru); // update dulu biar gak reload terus
         location.reload(); // reload langsung
         return;
