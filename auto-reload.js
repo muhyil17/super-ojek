@@ -28,6 +28,6 @@
   }
 
   // Cek setiap 10 detik
-  setInterval(cekUpdate, 900000); 
+  setInterval(cekUpdate, 60000); 
   cekUpdate();
 })();
