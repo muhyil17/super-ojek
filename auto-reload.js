@@ -26,6 +26,6 @@
     }
   }
 
-  setInterval(cekUpdate, 5000);
+  setInterval(cekUpdate, 10000);
   cekUpdate();
 })();
