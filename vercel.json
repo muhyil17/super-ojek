@@ -1,9 +1,0 @@
-{
-  "redirects": [
-    {
-      "source": "/((?!robots\\.txt$).*\\.txt$)",
-      "destination": "/404",
-      "permanent": false
-    }
-  ]
-}
