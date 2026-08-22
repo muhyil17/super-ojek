@@ -1,6 +1,11 @@
 {
   "redirects": [
     {
+      "source": "/(index\\.html|style\\.css|script\\.js)",
+      "destination": "https://www.super-ojek.web.id",
+      "permanent": true
+    },
+    {
       "source": "/((?!robots\\.txt$).*\\.txt$)",
       "destination": "/404",
       "permanent": false
