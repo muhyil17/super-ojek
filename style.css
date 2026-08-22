@@ -47,7 +47,7 @@ body {
   text-decoration: none; 
   border: none; 
   cursor: pointer; 
-  text-align: center;
+  text-align: left;
 }
 .menu-card:hover { transform: scale(1.03); }
 /* SAMPAI SINI */
