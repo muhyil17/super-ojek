@@ -100,3 +100,8 @@ body {
   flex: 1; background: #e5e7eb; padding: 0.5rem 1rem; border-radius: 0.75rem; 
   font-weight: 600; border: none; cursor: pointer;
 }
+/* Pengganti class Tailwind bawaan agar tidak perlu lagi load CDN 124 KiB */
+.w-full { width: 100%; }
+.h-full { height: 100%; }
+.object-cover { object-fit: cover; }
+.rounded-full { border-radius: 9999px; }
