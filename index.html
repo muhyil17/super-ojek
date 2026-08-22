@@ -5,13 +5,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>SUPERoJEK</title>
   
-  <!-- Optimasi Preload Style Lokal -->
-  <link rel="preload" href="style.css" as="style">
-
-  <!-- Tailwind CDN Script (Generates CSS On-The-Fly, Menghilangkan Peringatan Unused CSS) -->
-  <script src="https://cdn.tailwindcss.com"></script>
-  
-  <!-- Style Kustom -->
+  <!-- Tailwind CSS via Link Rel (Bukan CDN Script) -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css">
   <link rel="stylesheet" href="style.css">
 
   <!-- Favicon & Web Manifest -->
@@ -26,7 +21,6 @@
 </head>
 <body>
 
-  <!-- Penggunaan Tag Landmark Semantik: <main>, <header>, dan <footer> -->
   <main class="container">
     
     <header class="header">
@@ -34,7 +28,7 @@
         <img src="cropped_circle_image.svg" alt="SuperOjek Logo" class="w-full h-full object-cover rounded-full" width="96" height="96" fetchpriority="high">
       </div>
       <h1>SUPERoJEK</h1>
-      <h2>OjekRide, OjekFood & Pesanan Gabungan</h2>
+      <p>OjekRide, OjekFood & Pesanan Gabungan</p>
       <p class="location">📍 Blitar Kota & Sekitarnya</p>
       <p class="location">📍 Selorejo & Sekitarnya</p>
     </header>
