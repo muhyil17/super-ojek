@@ -1,7 +1,12 @@
 {
+  "build": {
+    "env": {
+      "PHP_VERSION": "8.2"
+    }
+  },
   "functions": {
-    "index.php": {
-      "runtime": "vercel/php@0.6.0"
+    "test.php": {
+      "runtime": "vercel-php@0.6.2"
     }
   }
 }
