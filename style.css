@@ -31,7 +31,18 @@ body {
   gap: 1rem; 
   align-items: center; 
 }
-
+.badge-promo {
+  position: absolute;
+  top: 8px;       /* jarak dari atas */
+  right: 8px;     /* jarak dari kanan */
+  font-size: 10px; /* tulisan kecil */
+  background: #ff3b30; /* merah */
+  color: #fff;
+  padding: 3px 8px;
+  border-radius: 20px;
+  font-weight: 600;
+  line-height: 1;
+}
 .menu-card {
   width: 90%;
   max-width: 420px;
