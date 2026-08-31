@@ -25,7 +25,8 @@ body {
 .location { font-size: 0.875rem; color: #bfdbfe; }
 
 /* INI YANG DIUBAH */
-.menu-list { 
+.menu-list {
+  position: relative;
   display: flex; 
   flex-direction: column; 
   gap: 1rem; 
