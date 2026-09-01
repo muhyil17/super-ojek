@@ -2,12 +2,14 @@
 <html lang="id">
 <head>
   <meta charset="UTF-8">
-  <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>SUPERoJEK | Layanan Ojek Lokal Andalan Anda </title>
-  
-  <!-- Tailwind CSS via Link Rel (Bukan CDN Script) -->
-  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4">
+
+  <!-- Pelindung dari pembatasan CSP Browser -->
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self' https: 'unsafe-inline' 'unsafe-eval';">
+
+  <!-- 1. Perbaikan Tailwind CSS (Gunakan CDN CSS Murni v3) -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css">
   <link rel="stylesheet" href="style.css">
 
   <!-- Favicon & Web Manifest -->
@@ -17,9 +19,9 @@
   <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
   <link rel="manifest" href="site.webmanifest">
 
-  <!-- Script Non-blocking -->
-  <script src="script.js" defer></script>
-  <script src="auto-reload.js" async></script>
+  <!-- 2. Perbaikan Script JS Lokal (Gunakan type & defer) -->
+  <script type="text/javascript" src="script.js" defer></script>
+  <script type="text/javascript" src="auto-reload.js" defer></script>
 </head>
 <body>
 
