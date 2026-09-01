@@ -53,7 +53,7 @@ function openModal(type) {
       <p><b>3. Pesanan Gabungan</b></p>
       <p><b>4. Member SuperClub</b></p>
       <p style="font-size: 0.75rem; color: #6b7280;">*Cek tarif bisa chat admin, tarif dapat berubah sesuai jarak & waktu pengantaran</p>
-      <p style="font-size: 0.75rem; color: #6b7280;">*Pembayaran dapat dilakukan dengan Tunai & QRIS</p>
+      <p style="font-size: 0.75rem; color: #6b7280;">Pembayaran bisa dengan Tunai & QRIS </p>
       
     `;
       
