@@ -1,11 +1,3 @@
-const prefix = "SUPERoJEK | ";
-let runningText = "Layanan Ojek Lokal Andalan Anda ";
-
-setInterval(function() {
-  runningText = runningText.substring(1) + runningText.substring(0, 1);
-  document.title = prefix + runningText;
-}, 200);
-
 function openModal(type) {
   const modal = document.getElementById('modal');
   const title = document.getElementById('modalTitle');
