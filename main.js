@@ -1,4 +1,4 @@
-import './style.css'
+import 'style.css'
 const prefix = "SUPERoJEK | ";
 let runningText = "Layanan Ojek Lokal Andalan Anda ";
 
