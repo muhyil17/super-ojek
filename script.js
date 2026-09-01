@@ -54,6 +54,8 @@ function openModal(type) {
       <p><b>4. Member SuperClub</b></p>
       <p style="font-size: 0.75rem; color: #6b7280;">*Cek tarif bisa chat admin, tarif dapat berubah sesuai jarak & waktu pengantaran</p>
     `;
+      <p style="font-size: 0.75rem; color: #6b7280;">*Menerima Pembayaran Dengan Tunai & QRIS</p>
+    `;
     wa.href = 'https://wa.me/6285136734468?text=Halo%20SuperOjek%2C%20saya%20mau%20tanya%20detail%20TARIF%20%26%20LAYANAN';
   }
 
