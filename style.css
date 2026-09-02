@@ -1,7 +1,7 @@
 @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap');
 @keyframes marquee {
-  0%   { transform: translateX(100%); }
-  100% { transform: translateX(-100%); }
+  0%   { transform: translateX(0%); }
+  100% { transform: translateX(-50%); } /* -50% karena isinya kita duplikat 2x */
 }
 
 body { 
