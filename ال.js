@@ -25,6 +25,7 @@ function openModal(type) {
         <li>✅ Titik Lokasi Ke 2 , Toko/Resto</li>
         <li>✅ Titik Pengantaran Pesanan</li>
       </ul>
+      <br>
       <p class="font-bold">Chat Admin ya!☺️🙏🏻</p>
     `;
     wa.href = 'https://wa.me/6285136734468?text=Halo%20admin%20Superojek%2C%20Saya%20Mau%20Order%20Gabungan%20nih....';
@@ -40,6 +41,7 @@ function openModal(type) {
         <li>✅ Diskon Ongkir minimal Order 4 Pesanan sekaligus.</li>
         <li>✅ Daftar Member Antar Jemput periode tertentu untuk mendapatkan Ongkir yang lebih murah.</li>
       </ul>
+      <br>
       <p class="font-bold">Untuk daftar member dan syaratnya silakan chat admin.☺️🙏🏻</p>
     `;
     wa.href = 'https://wa.me/6285136734468?text=Halo%20SuperOjek%2C%20saya%20ingin%20daftar%20Member%20SuperClub%20nih...';
@@ -56,7 +58,7 @@ function openModal(type) {
       <p style="font-size: 0.75rem; color: #6b7280;">*Cek tarif bisa chat admin, tarif dapat berubah sesuai jarak & waktu pengantaran</p>
       <br>
       <p class="text-xs text-gray-500 flex items-center gap-1.5">
-      <img width="15" height="15" src="icons8-get-cash.gif" alt="Gif">
+      <img width="25" height="25" src="icons8-get-cash.gif" alt="Gif">
       <span>Pembayaran bisa dengan Tunai & QRIS</span></p>      
     `;
       
