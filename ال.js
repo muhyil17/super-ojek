@@ -52,8 +52,9 @@ function openModal(type) {
       <p><b>2. OjekFood</b></p>
       <p><b>3. Pesanan Gabungan</b></p>
       <p><b>4. Member SuperClub</b></p>
+      <br>
       <p style="font-size: 0.75rem; color: #6b7280;">*Cek tarif bisa chat admin, tarif dapat berubah sesuai jarak & waktu pengantaran</p>
-      <br><br>
+      <br>
       <p class="text-xs text-gray-500 flex items-center gap-1.5">
       <img width="15" height="15" src="icons8-get-cash.gif" alt="Gif">
       <span>Pembayaran bisa dengan Tunai & QRIS</span></p>      
