@@ -1,9 +1,0 @@
-{
-  "redirects": [
-    {
-      "source": "/",
-      "destination": "https://www.super-ojek.web.id",
-      "permanent": true
-    }
-  ]
-}
