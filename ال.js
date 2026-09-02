@@ -53,8 +53,9 @@ function openModal(type) {
       <p><b>3. Pesanan Gabungan</b></p>
       <p><b>4. Member SuperClub</b></p>
       <p style="font-size: 0.75rem; color: #6b7280;">*Cek tarif bisa chat admin, tarif dapat berubah sesuai jarak & waktu pengantaran</p>
-      <p style="font-size: 0.75rem; color: #6b7280;"><span><img width="15" height="15" src="icons8-get-cash.gif" alt="Gif"> Pembayaran bisa dengan Tunai & QRIS</span></p>
-      
+      <p class="text-xs text-gray-500 flex items-center gap-1.5">
+      <img width="15" height="15" src="icons8-get-cash.gif" alt="Gif">
+      <span>Pembayaran bisa dengan Tunai & QRIS</span></p>      
     `;
       
     wa.href = 'https://wa.me/6285136734468?text=Halo%20SuperOjek%2C%20saya%20mau%20tanya%20detail%20TARIF%20%26%20LAYANAN';
