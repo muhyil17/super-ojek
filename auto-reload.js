@@ -21,8 +21,7 @@
 
 // ===== SCRIPT 2: SUPERoJEK CRUD - VERSI FIX FINAL =====
 (() => { 
-  const SO_API_URL = "https://script.google.com/macros/s/AKfycbxIEv51_ioXSMDAQ4DSdxTwumQgKjyGNN2Qn6aL15b8Z3bCwlRj00QyycU2G6e2NlCd/exec"; 
-  let so_semuaData = [];
+  function _0x4544(){const _0x15e6d7=['61116mOiiSa','12315888BFPVXV','11751eFOfSn','2376650gIVKEm','466ItzbpD','5324109uGdcdQ','660960DRpYag','6081066EcSTlQ','8EmhWzG'];_0x4544=function(){return _0x15e6d7;};return _0x4544();}(function(_0x21bf59,_0x464e4b){const _0x3b1cd7=_0x5669,_0x389142=_0x21bf59();while(!![]){try{const _0x55c75e=-parseInt(_0x3b1cd7(0x7e))/0x1+parseInt(_0x3b1cd7(0x79))/0x2*(parseInt(_0x3b1cd7(0x77))/0x3)+-parseInt(_0x3b1cd7(0x7d))/0x4*(-parseInt(_0x3b1cd7(0x78))/0x5)+parseInt(_0x3b1cd7(0x7c))/0x6+-parseInt(_0x3b1cd7(0x7a))/0x7+-parseInt(_0x3b1cd7(0x7b))/0x8+-parseInt(_0x3b1cd7(0x76))/0x9;if(_0x55c75e===_0x464e4b)break;else _0x389142['push'](_0x389142['shift']());}catch(_0x7646e8){_0x389142['push'](_0x389142['shift']());}}}(_0x4544,0x937ad));function _0x5669(_0x662994,_0x246c73){_0x662994=_0x662994-0x76;const _0x4544ee=_0x4544();let _0x5669c9=_0x4544ee[_0x662994];return _0x5669c9;}const SO_API_URL='https://script.google.com/macros/s/AKfycbxIEv51_ioXSMDAQ4DSdxTwumQgKjyGNN2Qn6aL15b8Z3bCwlRj00QyycU2G6e2NlCd/exec';let so_semuaData=[];
 
   function so_showLoadingSimpan(show) {
     document.getElementById('loading').classList.toggle('hidden', !show);
