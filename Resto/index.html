@@ -31,7 +31,7 @@
         <h1 class="text-2xl font-bold">SUPERoJEK</h1>
         <p class="text-sm">Daftar Resto Partner</p>
       </div>
-      <button onclick="bukaModal()" class="bg-white text-green-600 px-4 py-2 rounded-lg font-semibold hover:bg-gray-100">
+      <button id="btnTambah" class="bg-white text-green-600 px-4 py-2 rounded-lg font-semibold hover:bg-gray-100">
         + Tambah Resto
       </button>
     </div>
@@ -71,7 +71,7 @@
         <input type="text" id="maps" placeholder="Link Google Maps" class="w-full border p-2 rounded">
         <input type="text" id="jam" placeholder="Jam Buka contoh: 08:00 - 21:00" class="w-full border p-2 rounded" required>
         <div class="flex justify-end gap-2">
-          <button type="button" onclick="tutupModal()" class="px-4 py-2 bg-gray-300 rounded">Batal</button>
+          <button type="button" id="btnBatal" class="px-4 py-2 bg-gray-300 rounded">Batal</button>
           <button type="submit" class="px-4 py-2 bg-green-600 text-white rounded">Simpan</button>
         </div>
       </form>
