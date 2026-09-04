@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SuperOjek - Daftar Resto</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-gray-50">
+
+  <!-- Header -->
+  <header class="bg-green-600 text-white shadow-md sticky top-0 z-10">
+    <div class="container mx-auto px-4 py-4">
+      <h1 class="text-2xl font-bold">SUPERoJEK</h1>
+      <p class="text-sm">Layanan Ojek Lokal Andalan Anda</p>
+    </div>
+  </header>
+
+  <!-- Main -->
+  <main class="container mx-auto px-4 py-8">
+    <div class="flex flex-col md:flex-row md:items-center md:justify-between mb-4 gap-3">
+      <h2 class="text-xl font-bold text-gray-800">Daftar Resto Partner</h2>
+
+      <!-- Search Bar -->
+      <input
+        type="text"
+        id="searchInput"
+        placeholder="Cari nama resto, alamat, no WA..."
+        class="w-full md:w-80 px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-green-600"
+        onkeyup="cariResto()"
+      >
+    </div>
+
+    <!-- Tabel -->
+    <div class="overflow-x-auto bg-white rounded-lg shadow">
+      <table class="w-full text-sm text-left" id="tabelResto">
+        <thead class="bg-green-600 text-white">
+          <tr>
+            <th class="px-4 py-3 w-12">No</th>
+            <th class="px-4 py-3">Nama Resto</th>
+            <th class="px-4 py-3">No. WA</th>
+            <th class="px-4 py-3">Alamat</th>
+            <th class="px-4 py-3">Titik Lokasi</th>
+            <th class="px-4 py-3">Jam Buka</th>
+          </tr>
+        </thead>
+        <tbody class="divide-y divide-gray-200">
+          <tr class="hover:bg-gray-50">
+            <td class="px-4 py-3">1</td>
+            <td class="px-4 py-3 font-semibold">Warung Soto Pak Gani</td>
+            <td class="px-4 py-3"><a href="https://wa.me/6281234567890" target="_blank" class="text-green-600 hover:underline">0812-3456-7890</a></td>
+            <td class="px-4 py-3">Jl. Merdeka No. 10, Blitar</td>
+            <td class="px-4 py-3"><a href="https://maps.google.com/?q=-8.0949,112.1669" target="_blank" class="text-blue-600 hover:underline">Lihat Maps</a></td>
+            <td class="px-4 py-3">08:00 - 21:00</td>
+          </tr>
+          <tr class="hover:bg-gray-50">
+            <td class="px-4 py-3">2</td>
+            <td class="px-4 py-3 font-semibold">Ayam Goreng Bu Yati</td>
+            <td class="px-4 py-3"><a href="https://wa.me/6289876543210" target="_blank" class="text-green-600 hover:underline">0898-7654-3210</a></td>
+            <td class="px-4 py-3">Jl. Sudirman No. 25, Blitar</td>
+            <td class="px-4 py-3"><a href="https://maps.google.com/?q=-8.1000,112.1700" target="_blank" class="text-blue-600 hover:underline">Lihat Maps</a></td>
+            <td class="px-4 py-3">10:00 - 22:00</td>
+          </tr>
+          <tr class="hover:bg-gray-50">
+            <td class="px-4 py-3">3</td>
+            <td class="px-4 py-3 font-semibold">Bakso Malang Cak Man</td>
+            <td class="px-4 py-3"><a href="https://wa.me/6281122334455" target="_blank" class="text-green-600 hover:underline">0811-2233-4455</a></td>
+            <td class="px-4 py-3">Jl. Veteran No. 5, Blitar</td>
+            <td class="px-4 py-3"><a href="https://maps.google.com/?q=-8.0900,112.1650" target="_blank" class="text-blue-600 hover:underline">Lihat Maps</a></td>
+            <td class="px-4 py-3">09:00 - 20:00</td>
+          </tr>
+          <!-- Duplikat baris ini sampai 10 dst -->
+        </tbody>
+      </table>
+    </div>
+  </main>
+
+  <!-- Footer -->
+  <footer class="bg-gray-800 text-white text-center py-4 text-sm mt-8">
+    © 2026 SUPERoJEK. Semua Hak Dilindungi.
+  </footer>
+
+  <!-- Script Search -->
+  <script>
+    function cariResto() {
+      let input = document.getElementById("searchInput");
+      let filter = input.value.toLowerCase();
+      let table = document.getElementById("tabelResto");
+      let tr = table.getElementsByTagName("tr");
+
+      for (let i = 1; i < tr.length; i++) {
+        let td = tr[i].getElementsByTagName("td");
+        let ketemu = false;
+        // cek kolom: Nama, WA, Alamat
+        for (let j = 1; j <= 3; j++) {
+          if (td[j] && td[j].innerText.toLowerCase().indexOf(filter) > -1) {
+            ketemu = true;
+          }
+        }
+        tr[i].style.display = ketemu? "" : "none";
+      }
+    }
+  </script>
+
+</body>
+  </html>
