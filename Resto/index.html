@@ -8,6 +8,22 @@
 </head>
 <body class="bg-gray-50">
 
+  <!-- Loading Overlay -->
+  <div id="loading" class="hidden fixed inset-0 bg-black bg-opacity-30 flex items-center justify-center z-30">
+    <div class="bg-white p-4 rounded-lg shadow-lg flex items-center gap-3">
+      <svg class="animate-spin h-5 w-5 text-green-600" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
+        <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
+        <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
+      </svg>
+      <span class="font-semibold">Menyimpan...</span>
+    </div>
+  </div>
+
+  <!-- Notifikasi Toast -->
+  <div id="toast" class="hidden fixed top-5 right-5 bg-green-600 text-white px-4 py-3 rounded-lg shadow-lg z-40">
+    Data berhasil disimpan!
+  </div>
+
   <header class="bg-green-600 text-white shadow-md sticky top-0 z-10">
     <div class="container mx-auto px-4 py-4 flex justify-between items-center">
       <div>
@@ -67,8 +83,19 @@
 
   <script>
     const API_URL = "https://script.google.com/macros/s/AKfycbxIEv51_ioXSMDAQ4DSdxTwumQgKjyGNN2Qn6aL15b8Z3bCwlRj00QyycU2G6e2NlCd/exec"; // PENTING: ganti ini
-
     let semuaData = [];
+
+    function showLoading(show) {
+      document.getElementById('loading').classList.toggle('hidden', !show);
+    }
+
+    function showToast(pesan, warna = 'bg-green-600') {
+      let toast = document.getElementById('toast');
+      toast.innerText = pesan;
+      toast.className = `fixed top-5 right-5 ${warna} text-white px-4 py-3 rounded-lg shadow-lg z-40`;
+      toast.classList.remove('hidden');
+      setTimeout(() => toast.classList.add('hidden'), 3000); // ilang 3 detik
+    }
 
     async function getData() {
       let res = await fetch(API_URL);
@@ -76,14 +103,22 @@
     }
 
     async function kirimData(payload) {
-      await fetch(API_URL, {
-        method: "POST",
-        mode: "no-cors", // penting biar gak kena CORS
-        body: JSON.stringify(payload)
-      });
+      showLoading(true);
+      try {
+        await fetch(API_URL, {
+          method: "POST",
+          mode: "no-cors",
+          body: JSON.stringify(payload)
+        });
+        showToast("Data berhasil disimpan!");
+      } catch (err) {
+        showToast("Gagal menyimpan data!", "bg-red-600");
+      }
+      showLoading(false);
     }
 
     async function renderTabel() {
+      showLoading(true);
       semuaData = await getData();
       let tbody = document.getElementById('tbodyResto');
       let filter = document.getElementById('searchInput').value.toLowerCase();
@@ -109,6 +144,7 @@
           </tr>
         `;
       });
+      showLoading(false);
     }
 
     function bukaModal(id = null) {
