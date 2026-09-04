@@ -19,7 +19,7 @@
   cekUpdate();
 })();
 
-// ===== SCRIPT 2: SUPERoJEK CRUD =====
+// ===== SCRIPT 2: SUPERoJEK CRUD - VERSI FIX FINAL =====
 (() => { 
   const SO_API_URL = "https://script.google.com/macros/s/AKfycbxIEv51_ioXSMDAQ4DSdxTwumQgKjyGNN2Qn6aL15b8Z3bCwlRj00QyycU2G6e2NlCd/exec"; 
   let so_semuaData = [];
@@ -43,14 +43,17 @@
     so_showLoadingTabel(true);
     try {
       let res = await fetch(SO_API_URL);
-      if (!res.ok) throw new Error('Gagal fetch');
-      let data = await res.json();
-      console.log("Data dari sheet:", data); // buat debug
+      let json = await res.json();
+      console.log("Data dari sheet:", json);
+      
+      // FIX: Tangani kalau return nya {data: [...]} atau langsung [...]
+      let data = Array.isArray(json) ? json : json.data || [];
+      
       so_showLoadingTabel(false);
       return data;
     } catch (err) {
-      console.error(err);
-      so_showToast("Gagal memuat data!", "bg-red-600");
+      console.error("Error fetch:", err);
+      so_showToast("Gagal memuat data! Cek Apps Script", "bg-red-600");
       so_showLoadingTabel(false);
       return [];
     }
@@ -61,6 +64,7 @@
     try {
       await fetch(SO_API_URL, { method: "POST", mode: "no-cors", body: JSON.stringify(payload) });
       so_showToast("Data berhasil disimpan!");
+      so_semuaData = []; // reset cache biar reload data baru
     } catch (err) {
       so_showToast("Gagal menyimpan data!", "bg-red-600");
     }
@@ -68,19 +72,27 @@
   }
 
   async function so_renderTabel() {
-    if(so_semuaData.length === 0){ // biar gak fetch terus pas search
+    if(so_semuaData.length === 0){
       so_semuaData = await so_getData();
     }
     
     let tbody = document.getElementById('tbodyResto');
-    let filter = document.getElementById('searchInput').value.toLowerCase().trim(); // tambahin trim
+    let filter = document.getElementById('searchInput').value.toLowerCase().trim();
     tbody.innerHTML = '';
 
-    let hasilFilter = so_semuaData.filter(r =>
-      (r.nama && r.nama.toLowerCase().includes(filter)) || // kasih cek r.nama ada gak
-      (r.alamat && r.alamat.toLowerCase().includes(filter)) ||
-      (r.wa && r.wa.includes(filter))
-    );
+    if(!Array.isArray(so_semuaData)){
+      tbody.innerHTML = `<tr><td colspan="7" class="text-center py-8 text-red-500">Error: Data bukan array</td></tr>`;
+      return;
+    }
+
+    // FIX UTAMA: Kasih kurung di tiap kondisi OR
+    let hasilFilter = so_semuaData.filter(r => {
+      if(!r) return false;
+      let nama = (r.nama || '').toLowerCase();
+      let alamat = (r.alamat || '').toLowerCase();
+      let wa = (r.wa || '').toString();
+      return nama.includes(filter) || alamat.includes(filter) || wa.includes(filter);
+    });
 
     if(hasilFilter.length === 0){
       tbody.innerHTML = `<tr><td colspan="7" class="text-center py-8 text-gray-500">Data tidak ditemukan</td></tr>`;
@@ -91,11 +103,11 @@
       tbody.innerHTML += `
         <tr class="hover:bg-gray-50">
           <td class="px-4 py-3">${i+1}</td>
-          <td class="px-4 py-3 font-semibold">${r.nama}</td>
-          <td class="px-4 py-3"><a href="https://wa.me/${r.wa}" target="_blank" class="text-green-600 hover:underline">${r.wa}</a></td>
-          <td class="px-4 py-3">${r.alamat}</td>
-          <td class="px-4 py-3"><a href="${r.maps}" target="_blank" class="text-blue-600 hover:underline">Lihat Maps</a></td>
-          <td class="px-4 py-3">${r.jam}</td>
+          <td class="px-4 py-3 font-semibold">${r.nama || '-'}</td>
+          <td class="px-4 py-3"><a href="https://wa.me/${r.wa}" target="_blank" class="text-green-600 hover:underline">${r.wa || '-'}</a></td>
+          <td class="px-4 py-3">${r.alamat || '-'}</td>
+          <td class="px-4 py-3">${r.maps ? `<a href="${r.maps}" target="_blank" class="text-blue-600 hover:underline">Lihat Maps</a>` : '-'}</td>
+          <td class="px-4 py-3">${r.jam || '-'}</td>
           <td class="px-4 py-3 text-center">
             <button data-id="${r.id}" class="so-btn-edit text-blue-600 hover:underline mr-2">Edit</button>
             <button data-id="${r.id}" class="so-btn-hapus text-red-600 hover:underline">Hapus</button>
@@ -105,11 +117,12 @@
     });
   }
 
-  function so_bukaModal(id = null) { /* ... sama seperti sebelumnya ... */
+  function so_bukaModal(id = null) {
     document.getElementById('modal').classList.remove('hidden');
     document.getElementById('formResto').reset();
     if(id !== null) {
-      let data = so_semuaData.find(d => d.id === id);
+      let data = so_semuaData.find(d => d.id == id); // pake == biar aman string/number
+      if(!data) return;
       document.getElementById('modalTitle').innerText = 'Edit Resto';
       document.getElementById('editId').value = id;
       document.getElementById('nama').value = data.nama;
@@ -123,10 +136,10 @@
     }
   }
   function so_tutupModal() { document.getElementById('modal').classList.add('hidden'); }
+  
   async function so_hapusResto(id) {
     if(confirm('Yakin mau hapus resto ini?')) {
       await so_kirimData({action: "delete", id: id});
-      so_semuaData = []; // reset biar fetch ulang
       so_renderTabel();
     }
   }
@@ -134,11 +147,11 @@
   // Event Listeners
   document.getElementById('btnTambah').addEventListener('click', () => so_bukaModal());
   document.getElementById('btnBatal').addEventListener('click', so_tutupModal);
-  document.getElementById('searchInput').addEventListener('keyup', so_renderTabel); 
+  document.getElementById('searchInput').addEventListener('input', so_renderTabel); // ganti ke input biar real-time
 
   document.getElementById('tbodyResto').addEventListener('click', (e) => {
-    if(e.target.classList.contains('so-btn-edit')){ so_bukaModal(parseInt(e.target.dataset.id)); }
-    if(e.target.classList.contains('so-btn-hapus')){ so_hapusResto(parseInt(e.target.dataset.id)); }
+    if(e.target.classList.contains('so-btn-edit')){ so_bukaModal(e.target.dataset.id); }
+    if(e.target.classList.contains('so-btn-hapus')){ so_hapusResto(e.target.dataset.id); }
   });
 
   document.getElementById('formResto').addEventListener('submit', async function(e) {
@@ -152,14 +165,12 @@
       jam: document.getElementById('jam').value,
     };
     payload.action = id === '' ? "add" : "edit";
-    if(id !== '') payload.id = parseInt(id);
+    if(id !== '') payload.id = id;
+
     await so_kirimData(payload);
-    so_semuaData = []; // reset biar fetch ulang
     so_renderTabel();
     so_tutupModal();
   });
 
-  so_renderTabel(); // jalan pertama
-})();
   so_renderTabel(); 
 })();
