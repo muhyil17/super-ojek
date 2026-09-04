@@ -1,1 +1,165 @@
-function _0x28d3(){const _0x42dcc2=['\x22\x20target=\x22_blank\x22\x20class=\x22text-green-600\x20hover:underline\x22>','Gagal\x20cek\x20update:','toggle','toLowerCase','stringify','jam','modalTitle','1940235xqBOyK','log','Yakin\x20mau\x20hapus\x20resto\x20ini?','trim','forEach','filter','find','maps','fixed\x20top-5\x20right-5\x20','loadingTabel','action','123nINkgM','\x22\x20target=\x22_blank\x22\x20class=\x22text-blue-600\x20hover:underline\x22>Lihat\x20Maps</a></td>\x0a\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20<td\x20class=\x22px-4\x20py-3\x22>','formResto','add','modal','\x0a\x20\x20\x20\x20\x20\x20\x20\x20<tr\x20class=\x22hover:bg-gray-50\x22>\x0a\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20<td\x20class=\x22px-4\x20py-3\x22>','edit','</td>\x0a\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20<td\x20class=\x22px-4\x20py-3\x22><a\x20href=\x22https://wa.me/','setItem','loading','\x22\x20class=\x22so-btn-hapus\x20text-red-600\x20hover:underline\x22>Hapus</button>\x0a\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20</td>\x0a\x20\x20\x20\x20\x20\x20\x20\x20</tr>\x0a\x20\x20\x20\x20\x20\x20','\x20text-white\x20px-4\x20py-3\x20rounded-lg\x20shadow-lg\x20z-40','dataset','searchInput','1683bjYPem','remove','nama','innerText','tbodyResto','</td>\x0a\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20<td\x20class=\x22px-4\x20py-3\x20text-center\x22>\x0a\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20<button\x20data-id=\x22','Data\x20berhasil\x20disimpan!','bg-green-600','target','webVersion','getElementById','2296650AoLFyE','editId','https://script.google.com/macros/s/AKfycbxIEv51_ioXSMDAQ4DSdxTwumQgKjyGNN2Qn6aL15b8Z3bCwlRj00QyycU2G6e2NlCd/exec','</td>\x0a\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20<td\x20class=\x22px-4\x20py-3\x22><a\x20href=\x22','\x22\x20class=\x22so-btn-edit\x20text-blue-600\x20hover:underline\x20mr-2\x22>Edit</button>\x0a\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20<button\x20data-id=\x22','getItem','classList','hidden','1163628eMQAKR','json','delete','click','now','className','Edit\x20Resto','no-cors','addEventListener','76048mRmBNd','3162474WmVhZR','includes','so-btn-edit','19066yTMQVz','/version.txt?t=','value','304597PDITJt','POST','bg-red-600','no-store','alamat'];_0x28d3=function(){return _0x42dcc2;};return _0x28d3();}function _0x4184(_0x40816d,_0x1cc833){_0x40816d=_0x40816d-0x136;const _0x28d3c9=_0x28d3();let _0x4184a3=_0x28d3c9[_0x40816d];return _0x4184a3;}(function(_0x5e8ffe,_0x539f60){const _0x56a1ce=_0x4184,_0x34a0d4=_0x5e8ffe();while(!![]){try{const _0x855ffc=-parseInt(_0x56a1ce(0x169))/0x1+parseInt(_0x56a1ce(0x166))/0x2*(parseInt(_0x56a1ce(0x138))/0x3)+-parseInt(_0x56a1ce(0x159))/0x4+-parseInt(_0x56a1ce(0x175))/0x5+-parseInt(_0x56a1ce(0x151))/0x6+-parseInt(_0x56a1ce(0x163))/0x7+-parseInt(_0x56a1ce(0x162))/0x8*(-parseInt(_0x56a1ce(0x146))/0x9);if(_0x855ffc===_0x539f60)break;else _0x34a0d4['push'](_0x34a0d4['shift']());}catch(_0x24b59c){_0x34a0d4['push'](_0x34a0d4['shift']());}}}(_0x28d3,0x5589f),(function(){const _0x3651d3=_0x4184;let _0x3d9b94=localStorage[_0x3651d3(0x156)](_0x3651d3(0x14f));async function _0x21bfaf(){const _0x21e4da=_0x3651d3;try{const _0xee3f48=await fetch(_0x21e4da(0x167)+Date[_0x21e4da(0x15d)](),{'cache':_0x21e4da(0x16c)});if(!_0xee3f48['ok'])return;const _0x582a48=(await _0xee3f48['text']())[_0x21e4da(0x178)]();if(_0x3d9b94&&_0x3d9b94!==_0x582a48){localStorage[_0x21e4da(0x140)](_0x21e4da(0x14f),_0x582a48),location['reload']();return;}localStorage[_0x21e4da(0x140)](_0x21e4da(0x14f),_0x582a48),_0x3d9b94=_0x582a48;}catch(_0x164a4d){console[_0x21e4da(0x176)](_0x21e4da(0x16f),_0x164a4d);}}setInterval(_0x21bfaf,0xea60),_0x21bfaf();}()),((()=>{const _0x4ad614=_0x4184,_0x3d7b2d=_0x4ad614(0x153);let _0x146022=[];function _0x2bb7fd(_0x917559){const _0x474377=_0x4ad614;document[_0x474377(0x150)](_0x474377(0x141))['classList'][_0x474377(0x170)](_0x474377(0x158),!_0x917559);}function _0x49287d(_0x4776aa){const _0x5502fa=_0x4ad614;document[_0x5502fa(0x150)](_0x5502fa(0x136))[_0x5502fa(0x157)][_0x5502fa(0x170)](_0x5502fa(0x158),!_0x4776aa);}function _0xe4a481(_0x538d21,_0x3e4e9a=_0x4ad614(0x14d)){const _0x40874e=_0x4ad614;let _0x5d2f67=document[_0x40874e(0x150)]('toast');_0x5d2f67[_0x40874e(0x149)]=_0x538d21,_0x5d2f67[_0x40874e(0x15e)]=_0x40874e(0x17d)+_0x3e4e9a+_0x40874e(0x143),_0x5d2f67[_0x40874e(0x157)][_0x40874e(0x147)](_0x40874e(0x158)),setTimeout(()=>_0x5d2f67['classList'][_0x40874e(0x13b)](_0x40874e(0x158)),0xbb8);}async function _0x3a08e8(){const _0x437374=_0x4ad614;_0x49287d(!![]);let _0x419ca8=await fetch(_0x3d7b2d),_0x2bb8f6=await _0x419ca8[_0x437374(0x15a)]();return _0x49287d(![]),_0x2bb8f6;}async function _0x3489a5(_0xe2dbda){const _0x1d3b94=_0x4ad614;_0x2bb7fd(!![]);try{await fetch(_0x3d7b2d,{'method':_0x1d3b94(0x16a),'mode':_0x1d3b94(0x160),'body':JSON[_0x1d3b94(0x172)](_0xe2dbda)}),_0xe4a481(_0x1d3b94(0x14c));}catch(_0x4f8ddd){_0xe4a481('Gagal\x20menyimpan\x20data!',_0x1d3b94(0x16b));}_0x2bb7fd(![]);}async function _0x191e11(){const _0x319908=_0x4ad614;_0x146022=await _0x3a08e8();let _0x26454e=document[_0x319908(0x150)](_0x319908(0x14a)),_0x55de1e=document[_0x319908(0x150)](_0x319908(0x145))['value'][_0x319908(0x171)]();_0x26454e['innerHTML']='',_0x146022[_0x319908(0x17a)](_0x50469d=>_0x50469d[_0x319908(0x148)]['toLowerCase']()[_0x319908(0x164)](_0x55de1e)||_0x50469d[_0x319908(0x16d)][_0x319908(0x171)]()[_0x319908(0x164)](_0x55de1e)||_0x50469d['wa'][_0x319908(0x164)](_0x55de1e))[_0x319908(0x179)]((_0x123f2a,_0x4f1ab8)=>{const _0x45ab44=_0x319908;_0x26454e['innerHTML']+=_0x45ab44(0x13d)+(_0x4f1ab8+0x1)+'</td>\x0a\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20<td\x20class=\x22px-4\x20py-3\x20font-semibold\x22>'+_0x123f2a[_0x45ab44(0x148)]+_0x45ab44(0x13f)+_0x123f2a['wa']+_0x45ab44(0x16e)+_0x123f2a['wa']+'</a></td>\x0a\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20<td\x20class=\x22px-4\x20py-3\x22>'+_0x123f2a[_0x45ab44(0x16d)]+_0x45ab44(0x154)+_0x123f2a[_0x45ab44(0x17c)]+_0x45ab44(0x139)+_0x123f2a[_0x45ab44(0x173)]+_0x45ab44(0x14b)+_0x123f2a['id']+_0x45ab44(0x155)+_0x123f2a['id']+_0x45ab44(0x142);});}function _0x2fccc4(_0x411cd8=null){const _0x50f513=_0x4ad614;document[_0x50f513(0x150)](_0x50f513(0x13c))['classList'][_0x50f513(0x147)]('hidden'),document[_0x50f513(0x150)](_0x50f513(0x13a))['reset']();if(_0x411cd8!==null){let _0x4bb790=_0x146022[_0x50f513(0x17b)](_0x4c6f9e=>_0x4c6f9e['id']===_0x411cd8);document[_0x50f513(0x150)](_0x50f513(0x174))['innerText']=_0x50f513(0x15f),document[_0x50f513(0x150)](_0x50f513(0x152))[_0x50f513(0x168)]=_0x411cd8,document[_0x50f513(0x150)](_0x50f513(0x148))[_0x50f513(0x168)]=_0x4bb790[_0x50f513(0x148)],document[_0x50f513(0x150)]('wa')[_0x50f513(0x168)]=_0x4bb790['wa'],document[_0x50f513(0x150)](_0x50f513(0x16d))[_0x50f513(0x168)]=_0x4bb790['alamat'],document[_0x50f513(0x150)](_0x50f513(0x17c))[_0x50f513(0x168)]=_0x4bb790[_0x50f513(0x17c)],document[_0x50f513(0x150)](_0x50f513(0x173))[_0x50f513(0x168)]=_0x4bb790[_0x50f513(0x173)];}else document['getElementById'](_0x50f513(0x174))[_0x50f513(0x149)]='Tambah\x20Resto',document[_0x50f513(0x150)](_0x50f513(0x152))[_0x50f513(0x168)]='';}function _0x2c291e(){const _0x168e7c=_0x4ad614;document[_0x168e7c(0x150)]('modal')[_0x168e7c(0x157)][_0x168e7c(0x13b)](_0x168e7c(0x158));}async function _0x9771ff(_0x5e34b1){const _0xdd04a4=_0x4ad614;confirm(_0xdd04a4(0x177))&&(await _0x3489a5({'action':_0xdd04a4(0x15b),'id':_0x5e34b1}),_0x191e11());}document[_0x4ad614(0x150)]('btnTambah')['addEventListener'](_0x4ad614(0x15c),()=>_0x2fccc4()),document['getElementById']('btnBatal')['addEventListener'](_0x4ad614(0x15c),_0x2c291e),document[_0x4ad614(0x150)](_0x4ad614(0x145))[_0x4ad614(0x161)]('keyup',_0x191e11),document[_0x4ad614(0x150)]('tbodyResto')['addEventListener'](_0x4ad614(0x15c),_0x57709b=>{const _0x39ab81=_0x4ad614;_0x57709b[_0x39ab81(0x14e)]['classList']['contains'](_0x39ab81(0x165))&&_0x2fccc4(parseInt(_0x57709b[_0x39ab81(0x14e)][_0x39ab81(0x144)]['id'])),_0x57709b[_0x39ab81(0x14e)]['classList']['contains']('so-btn-hapus')&&_0x9771ff(parseInt(_0x57709b['target'][_0x39ab81(0x144)]['id']));}),document[_0x4ad614(0x150)]('formResto')[_0x4ad614(0x161)]('submit',async function(_0x616035){const _0x3b4efe=_0x4ad614;_0x616035['preventDefault']();let _0x346fca=document[_0x3b4efe(0x150)](_0x3b4efe(0x152))[_0x3b4efe(0x168)],_0x1f1633={'nama':document[_0x3b4efe(0x150)](_0x3b4efe(0x148))['value'],'wa':document['getElementById']('wa')['value'],'alamat':document[_0x3b4efe(0x150)](_0x3b4efe(0x16d))['value'],'maps':document['getElementById']('maps')['value'],'jam':document['getElementById']('jam')[_0x3b4efe(0x168)]};_0x1f1633[_0x3b4efe(0x137)]=_0x346fca===''?_0x3b4efe(0x13b):_0x3b4efe(0x13e);if(_0x346fca!=='')_0x1f1633['id']=parseInt(_0x346fca);await _0x3489a5(_0x1f1633),_0x191e11(),_0x2c291e();}),_0x191e11();})()));
+// ===== SCRIPT 1: AUTO RELOAD =====
+(function() {
+  let lastVersion = localStorage.getItem('webVersion'); 
+  async function cekUpdate() {
+    try {
+      const res = await fetch('/version.txt?t=' + Date.now(), {cache: "no-store"});
+      if (!res.ok) return; 
+      const versionBaru = (await res.text()).trim();
+      if (lastVersion && lastVersion !== versionBaru) {
+        localStorage.setItem('webVersion', versionBaru);
+        location.reload(); 
+        return;
+      }
+      localStorage.setItem('webVersion', versionBaru); 
+      lastVersion = versionBaru;
+    } catch(err) { console.log('Gagal cek update:', err); }
+  }
+  setInterval(cekUpdate, 60000); 
+  cekUpdate();
+})();
+
+// ===== SCRIPT 2: SUPERoJEK CRUD =====
+(() => { 
+  const SO_API_URL = "https://script.google.com/macros/s/AKfycbxIEv51_ioXSMDAQ4DSdxTwumQgKjyGNN2Qn6aL15b8Z3bCwlRj00QyycU2G6e2NlCd/exec"; 
+  let so_semuaData = [];
+
+  function so_showLoadingSimpan(show) {
+    document.getElementById('loading').classList.toggle('hidden', !show);
+  }
+  function so_showLoadingTabel(show) {
+    document.getElementById('loadingTabel').classList.toggle('hidden', !show);
+  }
+
+  function so_showToast(pesan, warna = 'bg-green-600') {
+    let toast = document.getElementById('toast');
+    toast.innerText = pesan;
+    toast.className = `fixed top-5 right-5 ${warna} text-white px-4 py-3 rounded-lg shadow-lg z-40`;
+    toast.classList.remove('hidden');
+    setTimeout(() => toast.classList.add('hidden'), 3000);
+  }
+
+  async function so_getData() {
+    so_showLoadingTabel(true);
+    try {
+      let res = await fetch(SO_API_URL);
+      if (!res.ok) throw new Error('Gagal fetch');
+      let data = await res.json();
+      console.log("Data dari sheet:", data); // buat debug
+      so_showLoadingTabel(false);
+      return data;
+    } catch (err) {
+      console.error(err);
+      so_showToast("Gagal memuat data!", "bg-red-600");
+      so_showLoadingTabel(false);
+      return [];
+    }
+  }
+
+  async function so_kirimData(payload) {
+    so_showLoadingSimpan(true);
+    try {
+      await fetch(SO_API_URL, { method: "POST", mode: "no-cors", body: JSON.stringify(payload) });
+      so_showToast("Data berhasil disimpan!");
+    } catch (err) {
+      so_showToast("Gagal menyimpan data!", "bg-red-600");
+    }
+    so_showLoadingSimpan(false);
+  }
+
+  async function so_renderTabel() {
+    if(so_semuaData.length === 0){ // biar gak fetch terus pas search
+      so_semuaData = await so_getData();
+    }
+    
+    let tbody = document.getElementById('tbodyResto');
+    let filter = document.getElementById('searchInput').value.toLowerCase().trim(); // tambahin trim
+    tbody.innerHTML = '';
+
+    let hasilFilter = so_semuaData.filter(r =>
+      (r.nama && r.nama.toLowerCase().includes(filter)) || // kasih cek r.nama ada gak
+      (r.alamat && r.alamat.toLowerCase().includes(filter)) ||
+      (r.wa && r.wa.includes(filter))
+    );
+
+    if(hasilFilter.length === 0){
+      tbody.innerHTML = `<tr><td colspan="7" class="text-center py-8 text-gray-500">Data tidak ditemukan</td></tr>`;
+      return;
+    }
+
+    hasilFilter.forEach((r, i) => {
+      tbody.innerHTML += `
+        <tr class="hover:bg-gray-50">
+          <td class="px-4 py-3">${i+1}</td>
+          <td class="px-4 py-3 font-semibold">${r.nama}</td>
+          <td class="px-4 py-3"><a href="https://wa.me/${r.wa}" target="_blank" class="text-green-600 hover:underline">${r.wa}</a></td>
+          <td class="px-4 py-3">${r.alamat}</td>
+          <td class="px-4 py-3"><a href="${r.maps}" target="_blank" class="text-blue-600 hover:underline">Lihat Maps</a></td>
+          <td class="px-4 py-3">${r.jam}</td>
+          <td class="px-4 py-3 text-center">
+            <button data-id="${r.id}" class="so-btn-edit text-blue-600 hover:underline mr-2">Edit</button>
+            <button data-id="${r.id}" class="so-btn-hapus text-red-600 hover:underline">Hapus</button>
+          </td>
+        </tr>
+      `;
+    });
+  }
+
+  function so_bukaModal(id = null) { /* ... sama seperti sebelumnya ... */
+    document.getElementById('modal').classList.remove('hidden');
+    document.getElementById('formResto').reset();
+    if(id !== null) {
+      let data = so_semuaData.find(d => d.id === id);
+      document.getElementById('modalTitle').innerText = 'Edit Resto';
+      document.getElementById('editId').value = id;
+      document.getElementById('nama').value = data.nama;
+      document.getElementById('wa').value = data.wa;
+      document.getElementById('alamat').value = data.alamat;
+      document.getElementById('maps').value = data.maps;
+      document.getElementById('jam').value = data.jam;
+    } else {
+      document.getElementById('modalTitle').innerText = 'Tambah Resto';
+      document.getElementById('editId').value = '';
+    }
+  }
+  function so_tutupModal() { document.getElementById('modal').classList.add('hidden'); }
+  async function so_hapusResto(id) {
+    if(confirm('Yakin mau hapus resto ini?')) {
+      await so_kirimData({action: "delete", id: id});
+      so_semuaData = []; // reset biar fetch ulang
+      so_renderTabel();
+    }
+  }
+
+  // Event Listeners
+  document.getElementById('btnTambah').addEventListener('click', () => so_bukaModal());
+  document.getElementById('btnBatal').addEventListener('click', so_tutupModal);
+  document.getElementById('searchInput').addEventListener('keyup', so_renderTabel); 
+
+  document.getElementById('tbodyResto').addEventListener('click', (e) => {
+    if(e.target.classList.contains('so-btn-edit')){ so_bukaModal(parseInt(e.target.dataset.id)); }
+    if(e.target.classList.contains('so-btn-hapus')){ so_hapusResto(parseInt(e.target.dataset.id)); }
+  });
+
+  document.getElementById('formResto').addEventListener('submit', async function(e) {
+    e.preventDefault();
+    let id = document.getElementById('editId').value;
+    let payload = {
+      nama: document.getElementById('nama').value,
+      wa: document.getElementById('wa').value,
+      alamat: document.getElementById('alamat').value,
+      maps: document.getElementById('maps').value,
+      jam: document.getElementById('jam').value,
+    };
+    payload.action = id === '' ? "add" : "edit";
+    if(id !== '') payload.id = parseInt(id);
+    await so_kirimData(payload);
+    so_semuaData = []; // reset biar fetch ulang
+    so_renderTabel();
+    so_tutupModal();
+  });
+
+  so_renderTabel(); // jalan pertama
+})();
+  so_renderTabel(); 
+})();
