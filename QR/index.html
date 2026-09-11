@@ -1,106 +1,75 @@
 <!DOCTYPE html>
 <html lang="id">
 <head>
-  <meta charset="UTF-8">
-  <title>QR Maker Pro - SUPERoJEK</title>
-  <script src="https://cdn.tailwindcss.com"></script>
-  <!-- Ganti CDN biar lebih stabil -->
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcode/1.5.3/qrcode.min.js"></script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>QR Maker Pro - SUPERoJEK</title>
+<style>
+  body{font-family:Arial,sans-serif;background:#f3f4f6;display:flex;justify-content:center;align-items:center;min-height:100vh;margin:0;padding:16px}
+ .card{background:#fff;padding:24px;border-radius:12px;box-shadow:0 4px 12px rgba(0,0,0,0.1);width:100%;max-width:420px}
+  h1{text-align:center;color:#2563eb;font-size:24px;font-weight:bold;margin-bottom:16px}
+  label{font-size:14px;font-weight:600;display:block;margin-bottom:4px}
+  input,select{width:100%;padding:8px;border:1px solid #ccc;border-radius:6px;margin-bottom:12px;box-sizing:border-box}
+ .btn{width:100%;padding:10px;border:none;border-radius:6px;font-weight:bold;color:#fff;cursor:pointer;background:#2563eb;margin-top:8px}
+  img{display:block;margin:16px auto;border:1px solid #eee}
+  .logo-box{position:relative;display:inline-block}
+  .logo-box img.logo{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:60px;height:60px;background:#fff;border-radius:50%;padding:4px}
+</style>
 </head>
-<body class="bg-gray-100 flex items-center justify-center min-h-screen p-4">
-  <div class="bg-white p-6 rounded-lg shadow-lg w-full md:w-[420px]">
-    <h1 class="text-2xl font-bold text-center mb-4 text-blue-600">QR MAKER PRO</h1>
+<body>
+  <div class="card">
+    <h1>QR MAKER PRO</h1>
 
-    <label class="text-sm font-semibold">1. Masukkan Link / Teks</label>
-    <input type="text" id="teksInput" placeholder="https://wa.me/628..."
-      class="w-full border p-2 rounded mb-3" value="https://wa.me/6285136734468">
+    <label>1. Pilih Template</label>
+    <select id="template">
+      <option value="wa">Nomor WA</option>
+      <option value="link">Link Biasa</option>
+      <option value="text">Teks Biasa</option>
+    </select>
 
-    <label class="text-sm font-semibold">2. Warna QR</label>
-    <input type="color" id="warnaQR" value="#2563eb" class="w-full h-10 mb-3">
+    <label>2. Masukkan Data</label>
+    <input type="text" id="teksInput" placeholder="6285136734468" value="6285136734468">
 
-    <label class="text-sm font-semibold">3. Upload Logo PNG</label>
-    <input type="file" id="logoInput" accept="image/*" class="w-full mb-3 text-sm">
+    <label>3. Warna QR</label>
+    <input type="color" id="warnaQR" value="#2563eb">
 
-    <label class="flex items-center gap-2 mb-3">
-      <input type="checkbox" id="bgTransparan">
-      <span class="text-sm font-semibold">Background Transparan</span>
-    </label>
+    <label>4. Background</label>
+    <select id="bg">
+      <option value="FFFFFF">Putih</option>
+      <option value="transparent">Transparan</option>
+    </select>
 
-    <button id="btnBuat" class="w-full bg-blue-600 text-white py-2 rounded font-semibold">
-      Buat QR
-    </button>
+    <button id="btnBuat" class="btn">Buat QR</button>
 
-    <canvas id="canvasQR" class="mt-4 mx-auto block"></canvas>
-
-    <button id="btnDownload" class="w-full bg-green-600 text-white py-2 rounded mt-3 hidden">
-      Download PNG
-    </button>
+    <div id="hasil" style="text-align:center">
+      <p>QR akan muncul di sini</p>
+    </div>
   </div>
 
-  <script>
-    const canvas = document.getElementById('canvasQR');
-    let logoImg = null;
+<script>
+document.getElementById('btnBuat').onclick = function() {
+  const template = document.getElementById('template').value;
+  let teks = document.getElementById('teksInput').value;
+  const warna = document.getElementById('warnaQR').value.replace('#','');
+  const bg = document.getElementById('bg').value;
 
-    document.getElementById('logoInput').onchange = e => {
-      const file = e.target.files[0];
-      if(file){
-        const reader = new FileReader();
-        reader.onload = () => {
-          logoImg = new Image();
-          logoImg.src = reader.result;
-        }
-        reader.readAsDataURL(file);
-      }
-    }
+  // Format otomatis
+  if(template == 'wa' && !teks.startsWith('https')){
+    teks = 'https://wa.me/' + teks;
+  }
 
-    document.getElementById('btnBuat').onclick = async function() {
-      const teks = document.getElementById('teksInput').value;
-      if(!teks){ alert("Isi teks/link dulu bang"); return; }
+  // Bikin URL API QR
+  const qrUrl = `https://api.qrserver.com/v1/create-qr-code/?size=300x300&color=${warna}&bgcolor=${bg}&data=${encodeURIComponent(teks)}`;
 
-      const warna = document.getElementById('warnaQR').value;
-      const transparan = document.getElementById('bgTransparan').checked;
-      const bgColor = transparan? 'rgba(0,0,0,0)' : '#FFFFFF';
-
-      try {
-        // 1. Buat QR ke canvas
-        await QRCode.toCanvas(canvas, teks, {
-          width: 300,
-          color: { dark: warna, light: bgColor },
-          margin: 2,
-          errorCorrectionLevel: 'H' // Level H biar kuat walau ada logo
-        });
-
-        // 2. Tambah logo di tengah
-        if(logoImg){
-          await new Promise(resolve => { if(logoImg.complete) resolve(); else logoImg.onload = resolve; });
-          const ctx = canvas.getContext('2d');
-          const size = canvas.width * 0.18;
-          const x = (canvas.width - size) / 2;
-          const y = (canvas.height - size) / 2;
-
-          ctx.beginPath();
-          ctx.arc(canvas.width/2, canvas.height/2, size/2 + 6, 0, Math.PI*2);
-          ctx.fillStyle = "#FFFFFF";
-          ctx.fill();
-
-          ctx.drawImage(logoImg, x, y, size, size);
-        }
-
-        document.getElementById('btnDownload').classList.remove('hidden');
-      } catch (err) {
-        alert("Gagal buat QR: " + err);
-      }
-    }
-
-    document.getElementById('btnDownload').onclick = function() {
-      const a = document.createElement("a");
-      a.href = canvas.toDataURL("image/png");
-      a.download = "qr-super ojek.png";
-      a.click();
-    }
-
-    // Auto generate pertama kali
-    document.getElementById('btnBuat').click();
-  </script>
+  // Tampilkan
+  document.getElementById('hasil').innerHTML = `
+    <img src="${qrUrl}" width="300" height="300">
+    <a href="${qrUrl}" download="qr-super ojek.png">
+      <button class="btn" style="background:#16a34a">Download PNG</button>
+    </a>
+  `;
+}
+document.getElementById('btnBuat').click();
+</script>
 </body>
 </html>
