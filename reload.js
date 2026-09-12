@@ -1,28 +1,8 @@
-// ===== AUTO RELOAD v2.0 - Console + Toast =====
+// ===== AUTO RELOAD v2.2 - SILENT MODE 5 MENIT =====
 (function() {
   let lastVersion = localStorage.getItem('webVersion');
   let isChecking = false;
-
-  // Fungsi bikin toast notifikasi
-  function showToast(msg, type = 'info') {
-    let toast = document.getElementById('autoReloadToast');
-    if(!toast){
-      toast = document.createElement('div');
-      toast.id = 'autoReloadToast';
-      document.body.appendChild(toast);
-    }
-
-    let bg = type === 'update'? 'bg-blue-600' : type === 'error'? 'bg-red-600' : 'bg-gray-700';
-    toast.className = `fixed top-5 right-5 ${bg} text-white px-4 py-3 rounded-lg shadow-lg z-[9999] transition-all duration-300`;
-    toast.innerHTML = `
-      <div class="flex items-center gap-2">
-        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"></path></svg>
-        <span>${msg}</span>
-      </div>
-    `;
-    toast.style.opacity = '1';
-    setTimeout(()=>{ toast.style.opacity = '0'; }, 4000);
-  }
+  const CHECK_INTERVAL = 300000; // 5 menit = 300000ms
 
   async function cekUpdate() {
     if(isChecking) return;
@@ -37,33 +17,37 @@
 
       if (lastVersion && lastVersion!== versionBaru) {
         console.warn(`[AutoReload] UPDATE TERDETEKSI! ${lastVersion} → ${versionBaru}`);
-        showToast(`Update baru tersedia! Reload 5 detik lagi...`, 'update');
+        console.log(`[AutoReload] Reload otomatis dalam 3 detik...`);
 
         localStorage.setItem('webVersion', versionBaru);
 
-        // Kasih waktu 5 detik buat baca toast, baru reload
+        // Auto reload senyap 3 detik kemudian
         setTimeout(()=>{
           console.log('[AutoReload] Reload halaman sekarang');
           location.reload(true);
-        }, 5000);
+        }, 3000);
         return;
       }
 
-      if(!lastVersion) console.log('[AutoReload] Versi pertama disimpan:', versionBaru);
+      if(!lastVersion) {
+        console.log('[AutoReload] Versi pertama disimpan:', versionBaru);
+      } else {
+        console.log('[AutoReload] Versi masih sama. Tidak ada update.');
+      }
+
       localStorage.setItem('webVersion', versionBaru);
       lastVersion = versionBaru;
 
     } catch(err) {
       console.error('[AutoReload] Gagal cek update:', err);
-      showToast('Gagal cek update', 'error');
     }
     isChecking = false;
   }
 
-  // Jalan pas load + tiap 60 detik
+  // Jalan pas load + tiap 5 menit
   document.addEventListener('DOMContentLoaded', ()=>{
-    console.log('[AutoReload] Script aktif');
-    cekUpdate();
-    setInterval(cekUpdate, 60000);
+    console.log(`[AutoReload] Script aktif. Cek tiap ${CHECK_INTERVAL/1000/60} menit`);
+    cekUpdate(); // cek langsung pas pertama load
+    setInterval(cekUpdate, CHECK_INTERVAL);
   });
 })();
