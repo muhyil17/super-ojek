@@ -13,7 +13,7 @@
       if (!res.ok) throw new Error('Fetch gagal: ' + res.status);
 
       const versionBaru = (await res.text()).trim();
-      console.log(`[AutoReload] Cek versi terbaru dari server: ${versionBaru} | Lokal: ${lastVersion || 'kosong'}`);
+      console.log(`[AutoReload] Cek versi terbaru Server dari: ${versionBaru} | Lokal: ${lastVersion || 'kosong'}`);
 
       if (lastVersion && lastVersion!== versionBaru) {
         console.warn(`[AutoReload] UPDATE TERDETEKSI! ${lastVersion} → ${versionBaru}`);
