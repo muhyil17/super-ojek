@@ -46,7 +46,7 @@
 
   // Jalan pas load + tiap 5 menit
   document.addEventListener('DOMContentLoaded', ()=>{
-    console.log(`[AutoReload] Script aktif. Cek tiap ${CHECK_INTERVAL/1000/60} menit`);
+    console.log(`[AutoReload] Server Terhubung. Data Terbaru Masuk Setiap ${CHECK_INTERVAL/1000/60} menit`);
     cekUpdate(); // cek langsung pas pertama load
     setInterval(cekUpdate, CHECK_INTERVAL);
   });
