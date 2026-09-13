@@ -13,7 +13,7 @@
       if (!res.ok) throw new Error('Fetch gagal: ' + res.status);
 
       const versionBaru = (await res.text()).trim();
-      console.log(`[AutoReload] Cek versi... Server: ${versionBaru} | Lokal: ${lastVersion || 'kosong'}`);
+      console.log(`[AutoReload] Cek versi terbaru dari server: ${versionBaru} | Lokal: ${lastVersion || 'kosong'}`);
 
       if (lastVersion && lastVersion!== versionBaru) {
         console.warn(`[AutoReload] UPDATE TERDETEKSI! ${lastVersion} → ${versionBaru}`);
@@ -32,7 +32,7 @@
       if(!lastVersion) {
         console.log('[AutoReload] Versi pertama disimpan:', versionBaru);
       } else {
-        console.log('[AutoReload] Versi masih sama. Tidak ada update.');
+        console.log('[AutoReload] Versi masih sama.');
       }
 
       localStorage.setItem('webVersion', versionBaru);
