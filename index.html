@@ -127,21 +127,5 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
   <!-- AUDIO -->
   <audio id="notifSound" src="S.wav" preload="auto"></audio>
 
-  <!-- SCRIPT SPLASH TANPA AUTO SKIP -->
-  <script>
-    const btnBuka = document.getElementById('btnBuka');
-    const splash = document.getElementById('splash');
-    const mainContent = document.getElementById('mainContent');
-    const notifSound = document.getElementById('notifSound');
-
-    btnBuka.addEventListener('click', () => {
-      notifSound.play().catch(e => console.log('Audio gagal:', e));
-      splash.classList.add('door-close');
-      setTimeout(() => {
-        splash.style.display = 'none';
-        mainContent.classList.add('show');
-      }, 1000);
-    });
-  </script>
 </body>
   </html>
