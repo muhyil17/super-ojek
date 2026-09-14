@@ -96,6 +96,7 @@ body {
   background: #22c55e; padding: 0.75rem 1.5rem; border-radius: 9999px;
   font-weight: 700; color: white; text-decoration: none;
 }
+.btn-buka { cursor: pointer; }
 .btn-wa:hover { background: #16a34a; }
 .footer p { font-size: 0.75rem; color: #bfdbfe; margin-top: 1rem; }
 
