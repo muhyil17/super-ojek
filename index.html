@@ -8,24 +8,57 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
 })(window,document,'script','dataLayer','GTM-WTMLGNS7');</script>
 <!-- End Google Tag Manager -->
-  <meta charset=UTF-8">
+  <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>SUPERoJEK | Layanan Ojek Lokal Andalan Anda </title>
 
-  <!-- Pelindung dari pembatasan CSP Browser -->
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self' https: 'unsafe-inline' 'unsafe-eval'; script-src 'self' 'unsafe-inline' 'unsafe-eval' https: https://www.googletagmanager.com https://www.google-analytics.com; connect-src 'self' https: https://www.google-analytics.com https://analytics.google.com https://stats.g.doubleclick.net https://www.googletagmanager.com; img-src 'self' data: https: https://www.google-analytics.com https://www.googletagmanager.com https://stats.g.doubleclick.net;">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self' https: 'unsafe-inline' 'unsafe-eval'; script-src 'self' 'unsafe-inline' 'unsafe-eval' https: https://www.googletagmanager.com https://www.google-analytics.com https://cdn.jsdelivr.net; connect-src 'self' https: https://www.google-analytics.com https://analytics.google.com https://stats.g.doubleclick.net https://www.googletagmanager.com; img-src 'self' data: https: https://www.google-analytics.com https://www.googletagmanager.com https://stats.g.doubleclick.net;">
 
-  <!-- 1. Perbaikan Tailwind CSS (Gunakan CDN CSS Murni v3) -->
   <link rel="stylesheet" href="style.css?v=1640">
-
-  <!-- Favicon & Web Manifest -->
   <link rel="icon" type="image/png" href="favicon-96x96.png" sizes="96x96">
   <link rel="icon" type="image/svg+xml" href="favicon.svg">
   <link rel="shortcut icon" href="favicon.ico">
   <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
   <link rel="manifest" href="site.webmanifest">
 
-  <!-- 2. Perbaikan Script JS Lokal (Gunakan type & defer) -->
+  <!-- STYLE SPLASH -->
+  <style>
+    #splash {
+      background: linear-gradient(135deg, #1e3a8a 0%, #3b82f6 100%);
+      position: fixed;
+      top: 0; left: 0;
+      width: 100%; height: 100%;
+      z-index: 99999;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: all 1s ease-in-out;
+    }
+ .door-close {
+      transform: scale(1.5) rotateX(90deg);
+      opacity: 0;
+    }
+ .logo-float {
+      animation: float 3s ease-in-out infinite;
+    }
+    @keyframes float {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-15px); }
+    }
+ .btn-buka:hover {
+      transform: scale(1.05);
+      box-shadow: 0 0 25px rgba(59, 130, 246, 0.8);
+      cursor: pointer;
+    }
+    #mainContent {
+      opacity: 0;
+      transition: opacity 1s ease-in;
+    }
+    #mainContent.show {
+      opacity: 1;
+    }
+  </style>
+
   <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4" defer></script>
   <script type="text/javascript" src="ال.js?v=1635" defer></script>
   <script type="text/javascript" src="سماء.js?v=1645" defer></script>
@@ -35,8 +68,21 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-WTMLGNS7"
 height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 <!-- End Google Tag Manager (noscript) -->
-  
-  <main class="container"> 
+
+  <!-- ===== HALAMAN DEPAN SPLASH ===== -->
+  <div id="splash">
+    <div class="text-center text-white">
+      <img src="cropped_circle_image.svg" alt="Logo SUPERoJEK" class="w-32 h-32 mx-auto mb-6 logo-float drop-shadow-2xl rounded-full">
+      <h1 class="text-5xl font-extrabold tracking-wider mb-2 drop-shadow-lg">SUPERoJEK</h1>
+      <p class="text-lg mb-8 text-blue-200">Layanan Ojek Lokal Andalan Anda</p>
+      <button id="btnBuka" class="btn-buka bg-white text-blue-700 font-bold px-10 py-4 rounded-full text-xl shadow-2xl transition-all duration-300">
+        BUKA
+      </button>
+    </div>
+  </div>
+
+  <!-- ===== KONTEN WEB UTAMA KAMU FULL ===== -->
+  <main id="mainContent" class="container">
     <header class="header">
       <div class="logo">
         <img src="cropped_circle_image.svg" alt="SuperOjek Logo" class="w-full h-full object-cover rounded-full" width="96" height="96" fetchpriority="high">
@@ -50,16 +96,16 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     </header>
 
     <div class="menu-list">
-      
+
       <a href="https://wa.me/6285136734468?text=Halo%20admin%20Superojek,%20Saya%20Mau%20Order%20OjekRide%20nih...." target="_blank" rel="noopener" class="menu-card">
         <div class="menu-icon"><img width="64" height="64" src="https://img.icons8.com/external-good-lines-kalash/64/external-motorbike-transport-and-logistics-good-lines-kalash-2.png" alt="external-motorbike-transport-and-logistics-good-lines-kalash-2"/></div>
         <div><h3>OjekRide</h3><p>Jasa Antar Dengan Motor</p></div>
       </a>
 
       <a href="https://wa.me/6285136734468?text=Halo%20admin%20Superojek,%20Saya%20Mau%20Order%20OjekFood...." target="_blank" rel="noopener" class="menu-card" style="position: relative; overflow: hidden;">
-  
+
       <span style="position: absolute; top: 10px; right: 10px; font-size: 10px; font-weight: 700; background: #ff3b30; color: #fff; padding: 4px 10px; border-radius: 9999px; z-index: 2;">Promo Jastip</span>
-  
+
       <div class="menu-icon menu-icon-double">
       <span><img width="64" height="64" src="https://img.icons8.com/external-good-lines-kalash/64/external-motorbike-transport-and-logistics-good-lines-kalash.png" alt=""/></span>
       </div>
@@ -75,7 +121,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
         </div>
         <div><h3>Pesanan Gabungan</h3><p>Layanan Gabungan Lokasi</p></div>
       </button>
-      
+
       <button type="button" onclick="openModal('daftarmember')" class="menu-card">
         <div class="menu-icon"><img width="64" height="64" src="https://img.icons8.com/sf-black/64/identification-documents.png" alt="identification-documents"/></div>
         <div><h3>Member SuperClub</h3><p>Layanan Member Eksklusif</p></div>
@@ -115,5 +161,25 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       </div>
     </div>
   </div>
+
+  <!-- AUDIO -->
+  <audio id="notifSound" src="/notif-buka.mp3" preload="auto"></audio>
+
+  <!-- SCRIPT SPLASH TANPA AUTO SKIP -->
+  <script>
+    const btnBuka = document.getElementById('btnBuka');
+    const splash = document.getElementById('splash');
+    const mainContent = document.getElementById('mainContent');
+    const notifSound = document.getElementById('notifSound');
+
+    btnBuka.addEventListener('click', () => {
+      notifSound.play().catch(e => console.log('Audio gagal:', e));
+      splash.classList.add('door-close');
+      setTimeout(() => {
+        splash.style.display = 'none';
+        mainContent.classList.add('show');
+      }, 1000);
+    });
+  </script>
 </body>
-</html>
+  </html>
