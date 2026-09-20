@@ -11,8 +11,6 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>SUPERoJEK | Layanan Ojek Lokal Andalan Anda </title>
 
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self' https: 'unsafe-inline' 'unsafe-eval'; script-src 'self' 'unsafe-inline' 'unsafe-eval' https: https://www.googletagmanager.com https://www.google-analytics.com https://cdn.jsdelivr.net; connect-src 'self' https: https://www.google-analytics.com https://analytics.google.com https://stats.g.doubleclick.net https://www.googletagmanager.com; img-src 'self' data: https: https://www.google-analytics.com https://www.googletagmanager.com https://stats.g.doubleclick.net;">
-
   <link rel="stylesheet" href="style.css?v=1645">
   <link rel="icon" type="image/png" href="favicon-96x96.png" sizes="96x96">
   <link rel="icon" type="image/svg+xml" href="favicon.svg">
@@ -20,27 +18,23 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
   <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
   <link rel="manifest" href="site.webmanifest">
 
-  <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4" defer ></script>
-  <script src="splash.js?v=1635" ></script>
-  <script type="text/javascript" src="ال.js?v=1645" async ></script>
-  <script type="text/javascript" src="سماء.js?v=1655" async ></script>
+  <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4" defer></script>
+  <!-- FILE ال & سماء TETAP ADA SESUAI PERMINTAAN -->
+  <script src="ال.js?v=1645" defer></script>
+  <script src="سماء.js?v=1655" defer></script>
 </head>
 <body>
 <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-WTMLGNS7" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 
-  <!-- ===== HALAMAN DEPAN SPLASH ===== -->
   <div id="splash">
     <div class="text-center text-white">
       <img src="S.png" alt="Logo SUPERoJEK" class="w-32 h-32 mx-auto mb-6 logo-float drop-shadow-2xl object-contain">
       <h1 class="text-5xl font-extrabold tracking-wider mb-2 drop-shadow-lg">SUPERoJEK</h1>
       <p class="text-lg mb-8 text-blue-200">Layanan Ojek Lokal Andalan Anda</p>
-      <button id="btnBuka" class="btn-buka bg-white text-blue-700 font-bold px-10 py-4 rounded-full text-xl shadow-2xl transition-all duration-300">
-        BUKA
-      </button>
+      <button id="btnBuka" class="btn-buka bg-white text-blue-700 font-bold px-10 py-4 rounded-full text-xl shadow-2xl">BUKA</button>
     </div>
   </div>
 
-  <!-- ===== KONTEN WEB UTAMA ===== -->
   <main id="mainContent">
     <div class="container">
       <header class="header">
@@ -52,47 +46,36 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
         <p class="location"><img width="15" height="15" src="https://img.icons8.com/color/48/map-pin.png" alt=""/> Blitar Kota & Sekitarnya </p>
         <p class="location"><img width="15" height="15" src="https://img.icons8.com/color/48/map-pin.png" alt=""/> Selorejo, Kesamben, & Sekitarnya </p>
       </header>
-
       <div class="menu-list">
         <a href="https://wa.me/6285136734468?text=Halo%20admin%20Superojek,%20Saya%20Mau%20Order%20OjekRide%20nih...." target="_blank" rel="noopener" class="menu-card">
           <div class="menu-icon"><img width="64" height="64" src="https://img.icons8.com/external-good-lines-kalash/64/external-motorbike-transport-and-logistics-good-lines-kalash-2.png" alt=""/></div>
           <div><h3>OjekRide</h3><p>Jasa Antar Dengan Motor</p></div>
         </a>
-
         <a href="https://wa.me/628133324466?text=Halo%20admin%20Superojek,%20Saya%20Mau%20Order%20OjekFood...." target="_blank" rel="noopener" class="menu-card" style="position: relative;">
           <span class="promo-badge">Promo Jastip</span>
           <div class="menu-icon"><img width="64" height="64" src="https://img.icons8.com/external-good-lines-kalash/64/external-motorbike-transport-and-logistics-good-lines-kalash.png" alt=""/></div>
           <div><h3>OjekFood</h3><p>Pesan Makanan, Barang</p></div>
         </a>
-
         <button type="button" onclick="openModal('gabungan')" class="menu-card">
           <div class="menu-icon"><img src="icons8-checklist.gif" alt="Gif" width="64" height="64"></div>
           <div><h3>Pesanan Gabungan</h3><p>Layanan Gabungan Lokasi</p></div>
         </button>
-
         <button type="button" onclick="openModal('daftarmember')" class="menu-card">
           <div class="menu-icon"><img width="64" height="64" src="https://img.icons8.com/sf-black/64/identification-documents.png" alt=""/></div>
           <div><h3>Member SuperClub</h3><p>Layanan Member Eksklusif</p></div>
         </button>
-
         <button type="button" onclick="openModal('layanan')" class="menu-card">
           <div class="menu-icon"><img width="64" height="64" src="https://img.icons8.com/ultraviolet/40/purchase-order.png" alt=""/></div>
           <div><h3>Layanan</h3><p>Lihat Semua Layanan</p></div>
         </button>
       </div>
-
       <footer class="footer">
         <a href="https://wa.me/628133324466?text=Halo%20Admin%20SuperOjek" target="_blank" rel="noopener" class="btn-wa">
           <img width="40" height="40" src="https://img.icons8.com/ultraviolet/40/communication.png" alt=""/>Butuh Bantuan...?<p> Chat Admin </p>
         </a>
-        <br>
-        <br>
-        <br>
-        <br>
+        <br><br><br><br>
         <div class="marquee-wrapper">
-          <div class="marquee-content">
-            Layanan Ojek Lokal Andalan Anda &nbsp;|&nbsp;&nbsp; SUPERoJEK © 2026
-          </div>
+          <div class="marquee-content">Layanan Ojek Lokal Andalan Anda &nbsp;|&nbsp;&nbsp; SUPERoJEK © 2026</div>
         </div>
       </footer>
     </div>
@@ -110,5 +93,33 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
   </div>
 
   <audio id="notifSound" src="S.wav" preload="auto"></audio>
+
+  <!-- SPLASH.JS DIGABUNG DISINI, CSS TETAP DI style.css -->
+  <script>
+  document.addEventListener('DOMContentLoaded', () => {
+    const btnBuka = document.getElementById('btnBuka');
+    const splash = document.getElementById('splash');
+    const mainContent = document.getElementById('mainContent');
+    const notifSound = document.getElementById('notifSound');
+
+    // Bersihin?reload= lama biar link jadi bersih lagi
+    if (window.location.search.includes('reload')) {
+      window.history.replaceState({}, document.title, window.location.pathname);
+    }
+
+    if (!btnBuka ||!splash ||!mainContent) return;
+
+    btnBuka.addEventListener('click', () => {
+      if (notifSound) {
+        notifSound.play().catch(e => console.log('Audio gagal:', e));
+      }
+      splash.classList.add('door-close');
+      setTimeout(() => {
+        splash.style.display = 'none';
+        mainContent.classList.add('show');
+      }, 1000);
+    });
+  });
+  </script>
 </body>
 </html>
