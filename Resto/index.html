@@ -1,92 +1,320 @@
 <!DOCTYPE html>
 <html lang="id">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>SuperOjek - Daftar Resto</title>
-  <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4" defer></script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SUPERoJEK - Daftar Resto</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Space+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Space Grotesk',sans-serif;background:linear-gradient(to bottom,#2563eb,#1e3a8a);background-attachment:fixed;min-height:100vh;color:#1f2937}
+.container{width:100%;max-width:1100px;margin:0 auto;padding:0 16px}
+.hidden{display:none!important}
+
+/* HEADER - hijau lama */
+header{background:#16a34a;color:#fff;border-bottom:3px solid #000;position:sticky;top:0;z-index:10}
+.header-in{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:16px 0;flex-wrap:wrap}
+header h1{font-family:'Archivo Black',sans-serif;font-size:26px;line-height:1}
+header p{font-size:13px;color:#dcfce7;font-weight:700}
+.btn-tambah{background:#fff;color:#16a34a;border:3px solid #000;box-shadow:4px 4px 0 #000;padding:10px 16px;font-weight:700;font-family:inherit;cursor:pointer}
+.btn-tambah:active{transform:translate(3px,3px);box-shadow:1px 1px 0 #000}
+
+/* SEARCH */
+.search{width:100%;max-width:380px;margin:20px 0 14px;padding:12px 14px;border:3px solid #000;box-shadow:4px 4px 0 #000;font-family:inherit;font-size:14px;outline:none;background:#fff}
+.search:focus{box-shadow:6px 6px 0 #000}
+
+/* TABLE */
+.table-wrap{overflow-x:auto;background:#fff;border:3px solid #000;box-shadow:7px 7px 0 #000}
+table{width:100%;border-collapse:collapse;font-size:14px;min-width:760px}
+thead{background:#16a34a;color:#fff}
+th{padding:12px;text-align:left;font-family:'Archivo Black',sans-serif;font-size:12px;letter-spacing:.5px}
+td{padding:12px;border-top:2px solid #e5e7eb;vertical-align:top}
+tbody tr:hover{background:#dbeafe}
+.link-wa{color:#16a34a;font-weight:700;text-decoration:none}
+.link-maps{color:#2563eb;font-weight:700;text-decoration:none}
+.btn-edit,.btn-hapus{border:2px solid #000;padding:5px 10px;font-weight:700;font-family:inherit;cursor:pointer;font-size:12px}
+.btn-edit{background:#dbeafe;color:#1e3a8a}
+.btn-hapus{background:#fee2e2;color:#b91c1c}
+.empty{text-align:center;padding:30px;color:#6b7280}
+
+/* MODAL */
+.modal{position:fixed;inset:0;background:rgba(0,0,0,.6);display:flex;align-items:center;justify-content:center;padding:16px;z-index:20}
+.modal-box{background:#fff;border:3px solid #000;box-shadow:10px 10px 0 #000;width:100%;max-width:520px;padding:20px;max-height:90vh;overflow:auto}
+.modal-box h3{font-family:'Archivo Black',sans-serif;font-size:20px;color:#1e3a8a;margin-bottom:14px;background:#dbeafe;display:inline-block;padding:4px 10px;border:2px solid #000}
+.modal-box label{font-size:12px;font-weight:700;display:block;margin:10px 0 4px}
+.modal-box input{width:100%;border:2px solid #000;padding:11px;font-family:inherit;font-size:14px;outline:none}
+.modal-box input:focus{box-shadow:3px 3px 0 #2563eb}
+.modal-actions{display:flex;justify-content:flex-end;gap:10px;margin-top:16px}
+.btn-batal{padding:10px 16px;background:#e5e7eb;border:3px solid #000;font-weight:700;font-family:inherit;cursor:pointer}
+.btn-simpan{padding:10px 16px;background:#22c55e;color:#fff;border:3px solid #000;box-shadow:3px 3px 0 #000;font-weight:700;font-family:inherit;cursor:pointer}
+
+/* LOADING + TOAST */
+.loading-overlay{position:fixed;inset:0;background:rgba(0,0,0,.3);display:flex;align-items:center;justify-content:center;z-index:30}
+.loading-box{background:#fff;border:3px solid #000;box-shadow:6px 6px 0 #000;padding:14px 20px;display:flex;align-items:center;gap:10px;font-weight:700}
+.spinner{width:20px;height:20px;border:3px solid #bbf7d0;border-top-color:#16a34a;border-radius:50%;animation:spin 1s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.loading-tabel{text-align:center;padding:16px;color:#bfdbfe;font-weight:700}
+.toast{position:fixed;top:20px;right:20px;color:#fff;padding:12px 16px;border:3px solid #000;box-shadow:5px 5px 0 #000;font-weight:700;z-index:40}
+.toast.ok{background:#16a34a}
+.toast.err{background:#dc2626}
+footer{background:#fff;border:3px solid #000;box-shadow:5px 5px 0 #000;text-align:center;padding:12px;font-size:13px;font-weight:700;color:#1e3a8a;margin:24px 0}
+@media(max-width:640px){.header-in{flex-direction:column;align-items:flex-start}}
+</style>
 </head>
-<body class="bg-gray-50">
+<body>
 
-  <!-- Loading Overlay KHUS SIMPAN -->
-  <div id="loading" class="hidden fixed inset-0 bg-black bg-opacity-30 flex items-center justify-center z-30">
-    <div class="bg-white p-4 rounded-lg shadow-lg flex items-center gap-3">
-      <svg class="animate-spin h-5 w-5 text-green-600" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
-        <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
-        <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
-      </svg>
-      <span class="font-semibold">Menyimpan...</span>
+<!-- Loading SIMPAN - id sudah diperbaiki jadi loading -->
+<div id="loading" class="hidden loading-overlay">
+  <div class="loading-box"><div class="spinner"></div><span>Menyimpan...</span></div>
+</div>
+
+<!-- Toast -->
+<div id="toast" class="hidden toast ok">Data berhasil disimpan!</div>
+
+<header>
+  <div class="container header-in">
+    <div>
+      <h1>SUPERoJEK</h1>
+      <p>Daftar Resto Partner</p>
     </div>
+    <button id="btnTambah" class="btn-tambah">+ Tambah Resto</button>
+  </div>
+</header>
+
+<main class="container">
+  <input type="text" id="searchInput" placeholder="Cari nama resto, alamat, no WA..." class="search">
+
+  <div id="loadingTabel" class="hidden loading-tabel">Memuat data...</div>
+
+  <div class="table-wrap">
+    <table id="tabelResto">
+      <thead>
+        <tr>
+          <th style="width:50px">No</th>
+          <th>Nama Resto</th>
+          <th>No. WA</th>
+          <th>Alamat</th>
+          <th>Titik Lokasi</th>
+          <th>Jam Buka</th>
+          <th style="text-align:center">Edit / Hapus</th>
+        </tr>
+      </thead>
+      <tbody id="tbodyResto"></tbody>
+    </table>
   </div>
 
-  <!-- Loading KHUS TABEL -->
-  <div id="loadingTabel" class="hidden text-center py-4">
-    <span class="text-gray-500">Memuat data...</span>
-  </div>
+  <footer>SUPERoJEK &copy; 2026</footer>
+</main>
 
-  <!-- Notifikasi Toast -->
-  <div id="toast" class="hidden fixed top-5 right-5 bg-green-600 text-white px-4 py-3 rounded-lg shadow-lg z-40">
-    Data berhasil disimpan!
-  </div>
-
-  <header class="bg-green-600 text-white shadow-md sticky top-0 z-10">
-    <div class="container mx-auto px-4 py-4 flex justify-between items-center">
-      <div>
-        <h1 class="text-2xl font-bold">SUPERoJEK</h1>
-        <p class="text-sm">Daftar Resto Partner</p>
+<!-- Modal -->
+<div id="modal" class="hidden modal">
+  <div class="modal-box">
+    <h3 id="modalTitle">Tambah Resto</h3>
+    <form id="formResto">
+      <input type="hidden" id="editId">
+      <label>Nama Resto</label>
+      <input type="text" id="nama" placeholder="Nama Resto" required>
+      <label>No WA (628...)</label>
+      <input type="text" id="wa" placeholder="No WA 628..." required>
+      <label>Alamat</label>
+      <input type="text" id="alamat" placeholder="Alamat" required>
+      <label>Link Google Maps (opsional)</label>
+      <input type="text" id="maps" placeholder="Link Google Maps">
+      <label>Jam Buka</label>
+      <input type="text" id="jam" placeholder="Contoh: 08:00 - 21:00" required>
+      <div class="modal-actions">
+        <button type="button" id="btnBatal" class="btn-batal">Batal</button>
+        <button type="submit" class="btn-simpan">Simpan</button>
       </div>
-      <button id="btnTambah" class="bg-white text-green-600 px-4 py-2 rounded-lg font-semibold hover:bg-gray-100">
-        + Tambah Resto
-      </button>
-    </div>
-  </header>
-
-  <main class="container mx-auto px-4 py-8">
-    <input type="text" id="searchInput" placeholder="Cari nama resto, alamat, no WA..." class="w-full md:w-80 mb-4 px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-green-600">
-
-    <div class="overflow-x-auto bg-white rounded-lg shadow">
-      <table class="w-full text-sm text-left" id="tabelResto">
-        <thead class="bg-green-600 text-white">
-          <tr>
-            <th class="px-4 py-3 w-12">No</th>
-            <th class="px-4 py-3">Nama Resto</th>
-            <th class="px-4 py-3">No. WA</th>
-            <th class="px-4 py-3">Alamat</th>
-            <th class="px-4 py-3">Titik Lokasi</th>
-            <th class="px-4 py-3">Jam Buka</th>
-            <th class="px-4 py-3 text-center">Edit/Hapus</th>
-          </tr>
-        </thead>
-        <tbody class="divide-y divide-gray-200" id="tbodyResto">
-        </tbody>
-      </table>
-    </div>
-  </main>
-
-  <!-- Modal -->
-  <div id="modal" class="hidden fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-20">
-    <div class="bg-white rounded-lg shadow-lg w-11/12 md:w-1/2 p-6">
-      <h3 class="text-lg font-bold mb-4" id="modalTitle">Tambah Resto</h3>
-      <form id="formResto" class="space-y-3">
-        <input type="hidden" id="editId">
-        <input type="text" id="nama" placeholder="Nama Resto" class="w-full border p-2 rounded" required>
-        <input type="text" id="wa" placeholder="No WA 628..." class="w-full border p-2 rounded" required>
-        <input type="text" id="alamat" placeholder="Alamat" class="w-full border p-2 rounded" required>
-        <input type="text" id="maps" placeholder="Link Google Maps" class="w-full border p-2 rounded">
-        <input type="text" id="jam" placeholder="Jam Buka contoh: 08:00 - 21:00" class="w-full border p-2 rounded" required>
-        <div class="flex justify-end gap-2">
-          <button type="button" id="btnBatal" class="px-4 py-2 bg-gray-300 rounded">Batal</button>
-          <button type="submit" class="px-4 py-2 bg-green-600 text-white rounded">Simpan</button>
-        </div>
-      </form>
-    </div>
+    </form>
   </div>
+</div>
 
-  <footer class="bg-gray-800 text-white text-center py-4 text-sm mt-8">
-   SUPERoJEK © 2026
-  </footer>
-  
-  <!-- FIX 2: script.js taruh 0219paling bawah + HAPUS defer -->
-  <script src="resto.js"></script>
+<script>
+// ===== RESTO APP v1.1 - FIXED, 1 FILE =====
+(function(){
+  const API_URL = 'https://script.google.com/macros/s/AKfycbwCmS8vGWMN0UN8Qd5xGhmyi0PGb0k25Bn7lV6yh6u3oj6KnS73GCoRktUtceN78rAtGQ/exec';
+  let restoList = [];
+
+  const el = {
+    loading: document.getElementById('loading'),
+    loadingTabel: document.getElementById('loadingTabel'),
+    toast: document.getElementById('toast'),
+    tbody: document.getElementById('tbodyResto'),
+    search: document.getElementById('searchInput'),
+    modal: document.getElementById('modal'),
+    form: document.getElementById('formResto'),
+    modalTitle: document.getElementById('modalTitle'),
+    editId: document.getElementById('editId'),
+    nama: document.getElementById('nama'),
+    wa: document.getElementById('wa'),
+    alamat: document.getElementById('alamat'),
+    maps: document.getElementById('maps'),
+    jam: document.getElementById('jam')
+  };
+
+  function toggle(elTarget, show){
+    if(elTarget) elTarget.classList.toggle('hidden', !show);
+  }
+  function showLoadingSimpan(show){ toggle(el.loading, show); }
+  function showLoadingTabel(show){ toggle(el.loadingTabel, show); }
+
+  // FIX: cegah XSS
+  function escapeHTML(s){
+    return String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  }
+  function cleanWA(s){
+    return String(s ?? '').replace(/[^0-9]/g, '');
+  }
+
+  let toastTimer;
+  function showToast(msg, isError){
+    if(!el.toast) return;
+    el.toast.textContent = msg;
+    el.toast.className = 'toast ' + (isError ? 'err' : 'ok');
+    toggle(el.toast, true);
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(()=> toggle(el.toast, false), 3000);
+  }
+
+  async function fetchData(){
+    showLoadingTabel(true);
+    try{
+      const res = await fetch(API_URL + '?t=' + Date.now());
+      const json = await res.json();
+      const data = Array.isArray(json) ? json : (json.data || []);
+      showLoadingTabel(false);
+      return data;
+    }catch(err){
+      console.error('Error fetch:', err);
+      showToast('Gagal memuat data!', true);
+      showLoadingTabel(false);
+      return [];
+    }
+  }
+
+  async function kirimData(payload){
+    showLoadingSimpan(true);
+    try{
+      await fetch(API_URL, { method:'POST', mode:'no-cors', body: JSON.stringify(payload) });
+      showToast('Data berhasil disimpan!');
+      restoList = []; // FIX: kosongin cache biar data baru ke-fetch ulang
+    }catch(err){
+      console.error('Gagal simpan:', err);
+      showToast('Gagal menyimpan data!', true);
+    }finally{
+      showLoadingSimpan(false); // FIX: selalu ketutup walau error
+    }
+  }
+
+  async function render(){
+    if(restoList.length === 0) restoList = await fetchData();
+    const keyword = el.search ? el.search.value.toLowerCase() : '';
+    if(el.tbody) el.tbody.innerHTML = '';
+
+    const filtered = restoList.filter(item => {
+      if(!item) return false;
+      const nama = String(item.nama || '').toLowerCase();
+      const alamat = String(item.alamat || '').toLowerCase();
+      const wa = String(item.wa || '');
+      return nama.includes(keyword) || alamat.includes(keyword) || wa.includes(keyword);
+    });
+
+    if(filtered.length === 0){
+      if(el.tbody) el.tbody.innerHTML = '<tr><td colspan="7" class="empty">Data tidak ditemukan</td></tr>';
+      return;
+    }
+
+    if(el.tbody) el.tbody.innerHTML = filtered.map((item, i) => {
+      const waBersih = cleanWA(item.wa);
+      return `
+      <tr>
+        <td>${i+1}</td>
+        <td><b>${escapeHTML(item.nama || '-')}</b></td>
+        <td><a href="https://wa.me/${waBersih}" target="_blank" rel="noopener" class="link-wa">${escapeHTML(item.wa || '-')}</a></td>
+        <td>${escapeHTML(item.alamat || '-')}</td>
+        <td>${item.maps ? `<a href="${escapeHTML(item.maps)}" target="_blank" rel="noopener" class="link-maps">Lihat Maps</a>` : '-'}</td>
+        <td>${escapeHTML(item.jam || '-')}</td>
+        <td style="text-align:center;white-space:nowrap">
+          <button data-id="${escapeHTML(item.id)}" class="btn-edit so-btn-edit">Edit</button>
+          <button data-id="${escapeHTML(item.id)}" class="btn-hapus so-btn-hapus">Hapus</button>
+        </td>
+      </tr>`;
+    }).join('');
+  }
+
+  // FIX: fungsi buka modal sekarang lengkap, edit beneran ngisi form
+  function openModal(id){
+    if(el.modal) toggle(el.modal, true);
+    if(el.form) el.form.reset();
+    if(el.editId) el.editId.value = '';
+
+    if(!id){
+      if(el.modalTitle) el.modalTitle.textContent = 'Tambah Resto';
+      if(el.nama) el.nama.focus();
+      return;
+    }
+
+    const data = restoList.find(x => String(x.id) === String(id));
+    if(el.modalTitle) el.modalTitle.textContent = 'Edit Resto';
+    if(!data) return;
+    if(el.editId) el.editId.value = data.id ?? '';
+    if(el.nama) el.nama.value = data.nama ?? '';
+    if(el.wa) el.wa.value = data.wa ?? '';
+    if(el.alamat) el.alamat.value = data.alamat ?? '';
+    if(el.maps) el.maps.value = data.maps ?? '';
+    if(el.jam) el.jam.value = data.jam ?? '';
+  }
+
+  function closeModal(){
+    if(el.modal) toggle(el.modal, false);
+  }
+
+  async function hapusResto(id){
+    if(!confirm('Yakin mau hapus resto ini?')) return;
+    await kirimData({ action:'delete', id: id });
+    await render();
+  }
+
+  document.addEventListener('DOMContentLoaded', ()=>{
+    const btnTambah = document.getElementById('btnTambah');
+    const btnBatal = document.getElementById('btnBatal');
+    if(btnTambah) btnTambah.addEventListener('click', ()=> openModal());
+    if(btnBatal) btnBatal.addEventListener('click', closeModal);
+    if(el.search) el.search.addEventListener('input', render);
+    if(el.tbody) el.tbody.addEventListener('click', e => {
+      if(e.target.classList.contains('so-btn-edit')) openModal(e.target.dataset.id);
+      if(e.target.classList.contains('so-btn-hapus')) hapusResto(e.target.dataset.id);
+    });
+    if(el.modal) el.modal.addEventListener('click', e => { if(e.target === el.modal) closeModal(); });
+    document.addEventListener('keydown', e => { if(e.key === 'Escape') closeModal(); });
+
+    // FIX: payload submit sekarang dibuat, bukan variabel kosong
+    if(el.form) el.form.addEventListener('submit', async function(e){
+      e.preventDefault();
+      const id = el.editId.value.trim();
+      const payload = {
+        action: id ? 'update' : 'add',
+        id: id || undefined,
+        nama: el.nama.value.trim(),
+        wa: cleanWA(el.wa.value),
+        alamat: el.alamat.value.trim(),
+        maps: el.maps.value.trim(),
+        jam: el.jam.value.trim()
+      };
+      if(!payload.nama || !payload.wa || !payload.alamat || !payload.jam){
+        showToast('Lengkapi semua field wajib!', true);
+        return;
+      }
+      await kirimData(payload);
+      await render();
+      closeModal();
+    });
+
+    render();
+  });
+})();
+</script>
 </body>
 </html>
