@@ -1,5 +1,5 @@
 // ===== 0. SETTING IDLE =====
-const IDLE_LIMIT = 15 * 60 * 1000; // 15 menit
+const IDLE_LIMIT = 5 * 60 * 1000; // 5 menit
 let lastActivity = Date.now();
 let hiddenStart = null;
 let idleTimer = null;
