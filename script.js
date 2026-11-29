@@ -1,3 +1,75 @@
+// ===== 0. SETTING IDLE =====
+const IDLE_LIMIT = 15 * 60 * 1000; // 15 menit
+let lastActivity = Date.now();
+let hiddenStart = null;
+let idleTimer = null;
+
+function resetActivity() {
+  lastActivity = Date.now();
+}
+
+function kembaliKeSplash() {
+  const splash = document.getElementById('splash');
+  const mainContent = document.getElementById('mainContent');
+  if (!splash || !mainContent) return;
+
+  // Kalau posisi udah di splash, nggak usah ngapa-ngapain
+  if (splash.style.display !== 'none') return;
+
+  console.log('[Idle] 15 menit tidak aktif, balik ke Splash');
+  splash.style.display = 'flex';
+  // Kasih jeda dikit biar transisi kebaca, baru hapus animasi tutup
+  requestAnimationFrame(() => {
+    splash.classList.remove('door-close');
+  });
+  mainContent.classList.remove('show');
+  // Reset timer biar nggak langsung ke-trigger lagi
+  resetActivity();
+}
+
+function cekIdle() {
+  const sekarang = Date.now();
+  // Kalau tab lagi disembunyiin, jangan dihitung dari sini
+  // karena dihitung lewat visibilitychange
+  if (document.hidden) return;
+  if (sekarang - lastActivity >= IDLE_LIMIT) {
+    kembaliKeSplash();
+  }
+}
+
+function startIdleWatcher() {
+  // Reset tiap ada aktivitas
+  const events = ['mousemove', 'mousedown', 'keydown', 'touchstart', 'scroll', 'wheel', 'click'];
+  events.forEach(ev => {
+    document.addEventListener(ev, resetActivity, { passive: true });
+  });
+
+  // Cek tiap 30 detik
+  if (idleTimer) clearInterval(idleTimer);
+  idleTimer = setInterval(cekIdle, 30000);
+
+  // Kalau pindah tab / minimize / lock HP
+  document.addEventListener('visibilitychange', () => {
+    if (document.hidden) {
+      hiddenStart = Date.now();
+    } else {
+      // Baru balik ke tab
+      if (hiddenStart) {
+        const lamaPergi = Date.now() - hiddenStart;
+        hiddenStart = null;
+        if (lamaPergi >= IDLE_LIMIT) {
+          kembaliKeSplash();
+          return;
+        }
+      }
+      resetActivity();
+    }
+  });
+}
+
+// Jalankan watcher secepatnya
+startIdleWatcher();
+
 // ===== 1. SPLASH =====
 document.addEventListener('DOMContentLoaded', () => {
   const btnBuka = document.getElementById('btnBuka');
@@ -5,15 +77,12 @@ document.addEventListener('DOMContentLoaded', () => {
   const mainContent = document.getElementById('mainContent');
   const notifSound = document.getElementById('notifSound');
 
-  if (window.location.search.includes('reload')) {
-    window.history.replaceState({}, document.title, window.location.pathname);
-  }
-
   if (!btnBuka || !splash || !mainContent) return;
 
   btnBuka.addEventListener('click', () => {
     if (notifSound) notifSound.play().catch(e => console.log('Audio gagal:', e));
     splash.classList.add('door-close');
+    resetActivity(); // User aktif lagi, reset timer 15 menit
     setTimeout(() => {
       splash.style.display = 'none';
       mainContent.classList.add('show');
@@ -36,6 +105,9 @@ function openModal(type) {
   const text = document.getElementById('modalText');
   const wa = document.getElementById('modalWa');
   if (!modal) return;
+
+  // Buka modal juga dihitung aktivitas
+  resetActivity();
 
   if (type === 'gabungan') {
     title.innerText = 'Pesanan Gabungan';
@@ -72,57 +144,3 @@ document.addEventListener('DOMContentLoaded', function() {
     if (e.key === 'Escape') closeModal();
   });
 });
-
-// ===== 4. AUTO RELOAD =====
-(function() {
-  let lastVersion = localStorage.getItem('webVersion');
-  let isChecking = false;
-  const CHECK_INTERVAL = 300000; // 5 menit
-
-  async function cekUpdate() {
-    if (isChecking) return;
-    isChecking = true;
-    try {
-      const res = await fetch('/version.txt?t=' + Date.now(), {
-        cache: "no-store",
-        headers: {
-          'Cache-Control': 'no-cache, no-store, must-revalidate',
-          'Pragma': 'no-cache'
-        }
-      });
-      if (!res.ok) throw new Error('Fetch gagal: ' + res.status);
-
-      const versionBaru = (await res.text()).trim();
-
-      if (lastVersion && lastVersion !== versionBaru) {
-        localStorage.setItem('webVersion', versionBaru);
-        lastVersion = versionBaru;
-        setTimeout(() => {
-          window.location.reload();
-        }, 3000);
-        return;
-      }
-
-      localStorage.setItem('webVersion', versionBaru);
-      lastVersion = versionBaru;
-    } catch (err) {
-      console.error('[AutoReload] Gagal cek:', err);
-    } finally {
-      isChecking = false;
-    }
-  }
-
-  if (window.location.search.includes('reload')) {
-    window.history.replaceState({}, document.title, window.location.pathname);
-  }
-
-  if (document.readyState === 'loading') {
-    document.addEventListener('DOMContentLoaded', () => {
-      cekUpdate();
-      setInterval(cekUpdate, CHECK_INTERVAL);
-    });
-  } else {
-    cekUpdate();
-    setInterval(cekUpdate, CHECK_INTERVAL);
-  }
-})();
