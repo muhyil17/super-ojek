@@ -1,4 +1,6 @@
 // ===== 0. SETTING IDLE =====
+// BUAT NGETES: ganti jadi 10 * 1000 dulu kalau mau ngetes cepet
+// Kalau udah jalan, balikin lagi ke 5 * 60 * 1000
 const IDLE_LIMIT = 5 * 60 * 1000; // 5 menit
 let lastActivity = Date.now();
 let hiddenStart = null;
@@ -6,6 +8,7 @@ let idleTimer = null;
 
 function resetActivity() {
   lastActivity = Date.now();
+  // console.log('[Idle] Aktivitas, timer reset');
 }
 
 function kembaliKeSplash() {
@@ -13,50 +16,53 @@ function kembaliKeSplash() {
   const mainContent = document.getElementById('mainContent');
   if (!splash || !mainContent) return;
 
-  // Kalau posisi udah di splash, nggak usah ngapa-ngapain
-  if (splash.style.display !== 'none') return;
+  // FIX: ceknya dari mainContent, bukan dari style.display
+  // Kalau mainContent gak ada class 'show', berarti posisi masih di Splash
+  if (!mainContent.classList.contains('show')) {
+    console.log('[Idle] Udah di Splash, skip');
+    return;
+  }
 
-  console.log('[Idle] 15 menit tidak aktif, balik ke Splash');
-  splash.style.display = 'flex';
-  // Kasih jeda dikit biar transisi kebaca, baru hapus animasi tutup
-  requestAnimationFrame(() => {
-    splash.classList.remove('door-close');
-  });
+  console.log('[Idle] 5 menit tidak aktif, balik ke Splash!');
   mainContent.classList.remove('show');
-  // Reset timer biar nggak langsung ke-trigger lagi
+
+  // Munculin splash lagi
+  splash.style.display = 'flex';
+  // Paksa browser baca ulang layout biar transisi jalan
+  void splash.offsetWidth;
+  splash.classList.remove('door-close');
+
   resetActivity();
 }
 
 function cekIdle() {
-  const sekarang = Date.now();
-  // Kalau tab lagi disembunyiin, jangan dihitung dari sini
-  // karena dihitung lewat visibilitychange
   if (document.hidden) return;
-  if (sekarang - lastActivity >= IDLE_LIMIT) {
+  const diamBerapaLama = Date.now() - lastActivity;
+  console.log('[Idle] Cek, diem selama: ' + Math.floor(diamBerapaLama / 1000) + ' detik');
+  if (diamBerapaLama >= IDLE_LIMIT) {
     kembaliKeSplash();
   }
 }
 
 function startIdleWatcher() {
-  // Reset tiap ada aktivitas
   const events = ['mousemove', 'mousedown', 'keydown', 'touchstart', 'scroll', 'wheel', 'click'];
   events.forEach(ev => {
     document.addEventListener(ev, resetActivity, { passive: true });
   });
 
-  // Cek tiap 30 detik
   if (idleTimer) clearInterval(idleTimer);
-  idleTimer = setInterval(cekIdle, 30000);
+  idleTimer = setInterval(cekIdle, 10000); // cek tiap 10 detik biar keliatan di console
 
-  // Kalau pindah tab / minimize / lock HP
   document.addEventListener('visibilitychange', () => {
     if (document.hidden) {
       hiddenStart = Date.now();
+      console.log('[Idle] Tab disembunyiin');
     } else {
-      // Baru balik ke tab
+      console.log('[Idle] Balik ke tab');
       if (hiddenStart) {
         const lamaPergi = Date.now() - hiddenStart;
         hiddenStart = null;
+        console.log('[Idle] Pergi selama: ' + Math.floor(lamaPergi / 1000) + ' detik');
         if (lamaPergi >= IDLE_LIMIT) {
           kembaliKeSplash();
           return;
@@ -67,10 +73,9 @@ function startIdleWatcher() {
   });
 }
 
-// Jalankan watcher secepatnya
 startIdleWatcher();
 
-// ===== 1. SPLASH =====
+// ===== 1. SPLASH + SOUND FIX =====
 document.addEventListener('DOMContentLoaded', () => {
   const btnBuka = document.getElementById('btnBuka');
   const splash = document.getElementById('splash');
@@ -79,10 +84,29 @@ document.addEventListener('DOMContentLoaded', () => {
 
   if (!btnBuka || !splash || !mainContent) return;
 
+  function unlockAudio() {
+    if (!notifSound) return;
+    notifSound.muted = true;
+    notifSound.play().then(() => {
+      notifSound.pause();
+      notifSound.currentTime = 0;
+      notifSound.muted = false;
+    }).catch(() => {});
+    document.removeEventListener('touchstart', unlockAudio);
+    document.removeEventListener('click', unlockAudio);
+  }
+  document.addEventListener('touchstart', unlockAudio, { passive: true });
+  document.addEventListener('click', unlockAudio);
+
   btnBuka.addEventListener('click', () => {
-    if (notifSound) notifSound.play().catch(e => console.log('Audio gagal:', e));
+    if (notifSound) {
+      notifSound.currentTime = 0;
+      notifSound.volume = 1;
+      notifSound.muted = false;
+      notifSound.play().catch(e => console.log('[Audio] Gagal bunyi:', e));
+    }
     splash.classList.add('door-close');
-    resetActivity(); // User aktif lagi, reset timer 15 menit
+    resetActivity();
     setTimeout(() => {
       splash.style.display = 'none';
       mainContent.classList.add('show');
@@ -105,8 +129,6 @@ function openModal(type) {
   const text = document.getElementById('modalText');
   const wa = document.getElementById('modalWa');
   if (!modal) return;
-
-  // Buka modal juga dihitung aktivitas
   resetActivity();
 
   if (type === 'gabungan') {
@@ -114,19 +136,16 @@ function openModal(type) {
     text.innerHTML = `<p><b>Silahkan Tentukan Lokasi Via Whatsapp Admin.</b></p><ul><li>✅ Titik Lokasi Ke 1, Toko/Resto</li><li>✅ Titik Lokasi Ke 2, Toko/Resto</li><li>✅ Titik Pengantaran Pesanan</li></ul><br><p><b>Chat Admin ya! ☺️🙏🏻</b></p>`;
     wa.href = 'https://wa.me/628133324466?text=Halo%20admin%20Superojek%2C%20Saya%20Mau%20Order%20Gabungan%20nih....';
   }
-
   if (type === 'daftarmember') {
     title.innerText = 'Daftar Member';
     text.innerHTML = `<p><b>Member SuperClub.</b></p><ul><li>✅ Prioritas alokasi driver saat jam sibuk</li><li>✅ Akses semua layanan (Food, Belanja, Ride).</li><li>✅ Diskon Ongkir minimal Order 4 Pesanan sekaligus.</li><li>✅ Daftar Member Antar Jemput periode tertentu untuk mendapatkan Ongkir yang lebih murah.</li></ul><br><p><b>Untuk daftar member dan syaratnya silakan chat admin. ☺️🙏🏻</b></p>`;
     wa.href = 'https://wa.me/6285136734468?text=Halo%20SuperOjek%2C%20saya%20ingin%20daftar%20Member%20SuperClub%20nih...';
   }
-
   if (type === 'layanan') {
     title.innerText = 'Layanan SuperOjek';
     text.innerHTML = `<p><b>1. OjekRide</b></p><p><b>2. OjekFood</b></p><p><b>3. Pesanan Gabungan</b></p><p><b>4. Member SuperClub</b></p><br><p style="font-size:12px;color:#666">*Cek tarif bisa chat admin, tarif dapat berubah sesuai jarak & waktu pengantaran</p><br><p style="display:flex;align-items:center;gap:8px"><img width="25" height="25" src="icons8-get-cash.gif" alt=""><span>Pembayaran bisa dengan Tunai & QRIS</span></p>`;
     wa.href = 'https://wa.me/6285136734468?text=Halo%20SuperOjek%2C%20saya%20mau%20tanya%20detail%20TARIF%20%26%20LAYANAN';
   }
-
   modal.classList.remove('hidden');
 }
 
