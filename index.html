@@ -5,82 +5,12 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>SUPERoJEK | Layanan Ojek Lokal Andalan Anda</title>
 <link rel="icon" type="image/png" href="favicon-96x96.png" sizes="96x96">
-<link rel="icon" type="image/svg+xml" href="favicon.svg">
-<link rel="shortcut icon" href="favicon.ico">
-<link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
 <link rel="manifest" href="site.webmanifest">
-
-<!-- GTM TETAP -->
 <script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);})(window,document,'script','dataLayer','GTM-WTMLGNS7');</script>
-
-<link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Space+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
-
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
-:root{
-  --blue:#2563eb;
-  --blue-dark:#1e3a8a;
-  --blue-light:#bfdbfe;
-  --blue-soft:#dbeafe;
-  --green:#22c55e;
-  --green-dark:#16a34a;
-  --red:#ff3b30;
-  --black:#0f172a;
-  --white:#fff;
-  --gray:#6b7280;
-}
-body{font-family:'Space Grotesk',sans-serif;background:linear-gradient(to bottom,#2563eb,#1e3a8a);background-attachment:fixed;color:#1f2937;min-height:100vh}
-a{color:inherit}
-.container{width:100%;max-width:480px;margin:0 auto;padding:0 16px 30px}
-
-/* TOP BAR - biru tua lama */
-.topbar{background:#0b1e5a;color:#bfdbfe;text-align:center;font-weight:700;font-size:12px;padding:10px;letter-spacing:1px;border-bottom:3px solid #000;position:sticky;top:0;z-index:10}
-
-/* HEADER - tetap biru lama */
-.header{text-align:center;padding:28px 0 10px}
-.logo-box{width:110px;height:110px;background:#fff;border:3px solid #000;box-shadow:7px 7px 0 #000;margin:0 auto 16px;overflow:hidden;transform:rotate(-2deg)}
-.logo-box img{width:100%;height:100%;object-fit:cover}
-.header h1{font-family:'Archivo Black',sans-serif;font-size:40px;line-height:1;color:#fff;background:#1e3a8a;display:inline-block;padding:8px 16px;border:3px solid #000;box-shadow:6px 6px 0 #000;transform:rotate(-1deg);text-shadow:0 2px 0 #000}
-.header h1 span{color:#bfdbfe}
-.header h2{margin-top:16px;font-size:15px;font-weight:700;color:#1e3a8a;background:#fff;display:inline-block;padding:6px 12px;border:2px solid #000;box-shadow:3px 3px 0 #000}
-.loc-wrap{display:flex;flex-direction:column;gap:8px;align-items:center;margin-top:14px}
-.location{background:#fff;border:2px solid #000;padding:6px 12px;font-size:13px;font-weight:700;color:#1e3a8a;display:flex;gap:6px;align-items:center;box-shadow:3px 3px 0 #000}
-
-/* MENU - card putih seperti lama, tapi neobrutal */
-.menu-list{display:flex;flex-direction:column;gap:16px;padding:22px 0 10px}
-.menu-card{width:100%;background:#fff;border:3px solid #000;box-shadow:7px 7px 0 #000;padding:16px;display:flex;align-items:center;gap:14px;text-decoration:none;color:#1f2937;cursor:pointer;text-align:left;font-family:inherit;position:relative;transition:.12s}
-.menu-card:active{transform:translate(4px,4px);box-shadow:3px 3px 0 #000}
-.menu-icon{background:#dbeafe;border:3px solid #000;width:64px;height:64px;flex-shrink:0;display:flex;align-items:center;justify-content:center}
-.menu-icon img{width:44px;height:44px;object-fit:contain}
-.menu-card h3{font-family:'Archivo Black',sans-serif;font-size:18px;text-transform:uppercase;line-height:1.1;color:#1e3a8a}
-.menu-card p{font-size:13px;font-weight:500;margin-top:3px;color:#6b7280}
-.arrow{margin-left:auto;font-family:'Archivo Black',sans-serif;font-size:24px;color:#2563eb}
-.promo-badge{position:absolute;top:-12px;right:12px;background:#ff3b30;color:#fff;font-size:11px;font-weight:700;padding:4px 10px;border:2px solid #000;box-shadow:2px 2px 0 #000;transform:rotate(3deg)}
-
-/* FOOTER / WA - hijau lama */
-.footer{text-align:center;padding:20px 0 10px}
-.btn-wa{display:inline-flex;align-items:center;gap:10px;background:#22c55e;border:3px solid #000;box-shadow:6px 6px 0 #000;padding:12px 20px;font-weight:700;text-decoration:none;font-size:16px;color:#fff}
-.btn-wa:active{transform:translate(3px,3px);box-shadow:2px 2px 0 #000}
-.btn-wa small{display:block;font-weight:500;font-size:12px;text-align:left;line-height:1.2;color:#fff}
-.btn-wa img{width:32px;height:32px}
-.marquee-wrapper{margin-top:26px;background:#fff;color:#1e3a8a;overflow:hidden;white-space:nowrap;padding:10px 0;border:3px solid #000;box-shadow:5px 5px 0 #000}
-.marquee-content{display:inline-block;padding-left:100%;animation:marquee 14s linear infinite;font-weight:700;font-size:13px}
-@keyframes marquee{0%{transform:translateX(0)}100%{transform:translateX(-100%)}}
-
-/* MODAL */
-.modal{position:fixed;inset:0;background:rgba(0,0,0,.6);display:flex;align-items:center;justify-content:center;padding:16px;z-index:50}
-.modal.hidden{display:none}
-.modal-content{background:#fff;border:3px solid #000;box-shadow:10px 10px 0 #000;padding:20px;width:100%;max-width:400px;max-height:85vh;overflow:auto}
-.modal-content h2{font-family:'Archivo Black',sans-serif;font-size:20px;margin-bottom:12px;color:#1e3a8a;background:#dbeafe;display:inline-block;padding:4px 10px;border:2px solid #000}
-.modal-content ul{padding-left:18px;margin:10px 0;line-height:1.6;font-size:14px}
-.modal-content p{font-size:14px;line-height:1.6}
-.modal-buttons{display:flex;gap:10px;margin-top:16px}
-.btn-close{flex:1;background:#e5e7eb;border:3px solid #000;padding:10px;font-weight:700;cursor:pointer;font-family:inherit}
-.modal-buttons .btn-wa{flex:1;justify-content:center;box-shadow:4px 4px 0 #000;padding:10px;font-size:14px}
-
-/* SPLASH - biru lama */
-#splash{background:linear-gradient(135deg,#1e3a8a 0%,#3b82f6 100%);position:fixed;inset:0;z-index:99999;display:flex;align-items:center;justify-content:center;padding:20px;transition:all .8s ease}
+body{font-family:'Space Grotesk',sans-serif;background:linear-gradient(135deg,#1e3a8a 0%,#3b82f6 100%);min-height:100vh;display:flex;align-items:center;justify-content:center;padding:20px}
 .splash-card{background:#fff;border:4px solid #000;box-shadow:12px 12px 0 #000;padding:28px 22px;text-align:center;max-width:340px;width:100%;transform:rotate(-1deg)}
 .splash-card img{width:110px;height:110px;object-fit:contain;background:#dbeafe;border:3px solid #000;padding:8px;margin-bottom:12px}
 .splash-card h1{font-family:'Archivo Black',sans-serif;font-size:38px;line-height:1;color:#1e3a8a}
@@ -88,87 +18,19 @@ a{color:inherit}
 .splash-card p{font-weight:700;margin:8px 0 18px;color:#1e3a8a}
 .btn-buka{background:#2563eb;color:#fff;border:3px solid #000;box-shadow:5px 5px 0 #000;padding:14px 36px;font-family:'Archivo Black',sans-serif;font-size:20px;cursor:pointer;width:100%}
 .btn-buka:active{transform:translate(3px,3px);box-shadow:2px 2px 0 #000}
-.door-close{transform:scale(1.4) rotate(5deg);opacity:0;pointer-events:none}
 .logo-float{animation:float 2.5s ease-in-out infinite}
 @keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
-#mainContent{opacity:0;transition:opacity .6s}
-#mainContent.show{opacity:1}
-@media(max-width:360px){.header h1{font-size:34px}.splash-card h1{font-size:32px}}
 </style>
 </head>
 <body>
-<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-WTMLGNS7" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
-
-<!-- SPLASH -->
-<div id="splash">
-  <div class="splash-card">
-    <img src="S.webp" alt="Logo SUPERoJEK" class="logo-float">
-    <h1>SUPER<span>oJEK</span></h1>
-    <p>Layanan Ojek Lokal Andalan Anda</p>
-    <button id="btnBuka" class="btn-buka">BUKA &rarr;</button>
-    <p style="font-size:11px;margin:14px 0 0;color:#6b7280">BLITAR &bull; GARUM &bull; KESAMBEN &bull; SELOREJO</p>
-  </div>
+<div class="splash-card">
+  <img src="/S.webp" alt="Logo SUPERoJEK" class="logo-float">
+  <h1>SUPER<span>oJEK</span></h1>
+  <p>Layanan Ojek Lokal Andalan Anda</p>
+  <button id="btnBuka" class="btn-buka">BUKA &rarr;</button>
+  <p style="font-size:11px;margin:14px 0 0;color:#6b7280">BLITAR &bull; GARUM &bull; KESAMBEN &bull; SELOREJO</p>
 </div>
-
-<main id="mainContent">
-  <div class="topbar"> &bull; ORDER TEPAT &bull; RESPON ADMIN AKURAT &bull; TARIF BERSAHABAT &bull; ORDERAN SELAMAT &bull; </div>
-  <div class="container">
-    <header class="header">
-      <div class="logo-box"><img src="cropped_circle_image.svg" alt="SuperOjek Logo" fetchpriority="high"></div>
-      <h1>SUPER<span>oJEK</span></h1><br>
-      <h2>OjekRide &bull; OjekFood &bull; Gabungan</h2>
-      <div class="loc-wrap">
-        <p class="location"> &bull; Blitar Kota, Garum, &amp; Sekitarnya</p>
-        <p class="location"> &bull; Kesamben, Selorejo, &amp; Sekitarnya</p>
-      </div>
-    </header>
-
-    <div class="menu-list">
-      <a href="https://wa.me/6285136734468?text=Halo%20admin%20Superojek,%20Saya%20Mau%20Order%20OjekRide%20nih...." target="_blank" rel="noopener" class="menu-card">
-        <div class="menu-icon"><img src="https://img.icons8.com/external-good-lines-kalash/64/external-motorbike-transport-and-logistics-good-lines-kalash-2.png" alt=""></div>
-        <div><h3>OjekRide</h3><p>Jasa Antar Dengan Motor</p></div><span class="arrow">&rarr;</span>
-      </a>
-      <a href="https://wa.me/628133324466?text=Halo%20admin%20Superojek,%20Saya%20Mau%20Order%20OjekFood...." target="_blank" rel="noopener" class="menu-card">
-        <span class="promo-badge">PROMO JASTIP!</span>
-        <div class="menu-icon"><img src="https://img.icons8.com/external-good-lines-kalash/64/external-motorbike-transport-and-logistics-good-lines-kalash.png" alt=""></div>
-        <div><h3>OjekFood</h3><p>Pesan Makanan, Barang</p></div><span class="arrow">&rarr;</span>
-      </a>
-      <button type="button" onclick="openModal('gabungan')" class="menu-card">
-        <div class="menu-icon"><img src="icons8-checklist.gif" alt=""></div>
-        <div><h3>Pesanan Gabungan</h3><p>Layanan Gabungan Lokasi</p></div><span class="arrow">&rarr;</span>
-      </button>
-      <button type="button" onclick="openModal('daftarmember')" class="menu-card">
-        <div class="menu-icon"><img src="https://img.icons8.com/sf-black/64/identification-documents.png" alt=""></div>
-        <div><h3>Member SuperClub</h3><p>Layanan Member Eksklusif</p></div><span class="arrow">&rarr;</span>
-      </button>
-      <button type="button" onclick="openModal('layanan')" class="menu-card">
-        <div class="menu-icon"><img src="https://img.icons8.com/ultraviolet/40/purchase-order.png" alt=""></div>
-        <div><h3>Layanan</h3><p>Lihat Semua Layanan</p></div><span class="arrow">&rarr;</span>
-      </button>
-    </div>
-
-    <footer class="footer">
-      <a href="https://wa.me/628133324466?text=Halo%20Admin%20SuperOjek" target="_blank" rel="noopener" class="btn-wa">
-        <img src="https://img.icons8.com/ultraviolet/40/communication.png" alt=""> <small>Butuh Bantuan...?<b style="display:block;font-size:15px">Chat Admin</b></small>
-      </a>
-      <div class="marquee-wrapper"><div class="marquee-content">Layanan Ojek Lokal Andalan Anda &nbsp;|&nbsp; SUPERoJEK &copy; 2026 &nbsp;|&nbsp; Blitar - Garum - Kesamben - Selorejo </div></div>
-    </footer>
-  </div>
-</main>
-
-<div id="modal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
-  <div class="modal-content">
-    <h2 id="modalTitle"></h2>
-    <div id="modalText"></div>
-    <div class="modal-buttons">
-      <button type="button" onclick="closeModal()" class="btn-close">Tutup</button>
-      <a id="modalWa" href="#" target="_blank" rel="noopener" class="btn-wa">Chat Admin &rarr;</a>
-    </div>
-  </div>
-</div>
-
-<audio id="notifSound" src="S.wav" preload="auto"></audio>
-
-<script src="script.js?v1"></script>
+<audio id="notifSound" src="/S.wav" preload="auto"></audio>
+<script src="/script.js?v=akses1"></script>
 </body>
 </html>
